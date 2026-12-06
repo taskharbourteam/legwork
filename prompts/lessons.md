@@ -1,0 +1,10 @@
+- Put each role's most relevant, most measurable bullet first; order by what THIS posting asks for, not by what is easiest to write.
+- Keep roles in date order, but make the summary and the first bullets carry the strongest evidence for this job, even from an older role.
+- Add posting wording to the headline only when every word is true of the evidence (BAD: a title the person never held; GOOD: a held title followed by the posting's own words for the work).
+- Show each skill beside evidence in a bullet; never list a skill the evidence does not show.
+- In letters, do not open every paragraph with "At <employer>, I". Lead with the outcome, name the employer once per job, then vary sentence openings.
+- In letters, never add a clause saying what the result "shows", "demonstrates", "enables" or "ensures". End the sentence where the evidence line ends.
+- Keep every line with its own employer; never join lines from two employers in one sentence.
+- Keep every number and comparison exactly as the evidence states it; never add a number, a year, a "than last year" comparison or a percentage.
+- Do not write years of experience unless they are in CAREER FACTS; do not rename the person's field to match the posting.
+- Keep letters between 170 and 235 words and summaries under 60 words; cut filler and generic strengths first.

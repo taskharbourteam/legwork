@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Groundwork job finder",
+  "version": "0.3.0",
+  "description": "Looks through your saved job searches in your own Chrome, at a person's pace, and hands new postings to Groundwork on this computer.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvZqZcHH69KNczu8Vk3+uCCTv1tF43a6z8BO7eyYm6pSOoUuo3+KwfUDr4h6bQXpskWNnp5IetBbQ26pM3Hn256GGi7h2F+J6QSlgznogBUPWXZQk0Sqlxmf1gviha2dIyXNcfOeN6HHqRNai4So2/IQOwiC8+SMv1lYMzMmXUKRY50lKUJ+2rMHpxG74p2fqZlRp5obI/WkIjRxV3dwIMwnE1CYZcT8glY0v3qAb8mOgYe2hAd9ht7oHYRcQr2IZtUGsO7AOcbZM/DI5Rk0OK3lygT7bFddi0F+XwQ9mAmrPjYcaTZx5R3MRvYucDquWDahjNydSD7BczdzK5+34PQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "alarms",
+    "scripting",
+    "tabs",
+    "tabGroups",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8787/*",
+    "https://www.jobbank.gc.ca/*",
+    "https://www.careerbeacon.com/*",
+    "https://www.careerhound.io/*",
+    "https://www.linkedin.com/*",
+    "https://*.myworkdayjobs.com/*",
+    "https://jobs.smartrecruiters.com/*",
+    "https://*.oraclecloud.com/*",
+    "https://jobs.dayforcehcm.com/*",
+    "https://*.greenhouse.io/*",
+    "https://jobs.lever.co/*",
+    "https://jobs.ashbyhq.com/*",
+    "https://*.icims.com/*",
+    "https://*.taleo.net/*",
+    "https://*.successfactors.com/*",
+    "https://*.bamboohr.com/*",
+    "https://*.ultipro.com/*",
+    "https://*.ukg.com/*",
+    "https://*.workable.com/*",
+    "https://*.breezy.hr/*",
+    "https://*.jobvite.com/*",
+    "https://boards-api.greenhouse.io/*",
+    "https://api.lever.co/*",
+    "https://api.ashbyhq.com/*",
+    "https://api.smartrecruiters.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Groundwork job finder",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

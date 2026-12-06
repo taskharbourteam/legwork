@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Groundwork job finder</title>
+<style>
+  body { font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #2b2622; margin: 0; width: 300px; background: #FFF8F0; }
+  header { display: flex; align-items: center; gap: 10px; padding: 14px 16px 6px; }
+  header img { width: 28px; height: 28px; }
+  h1 { font-size: 15px; margin: 0; }
+  main { padding: 6px 16px 16px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #9aa0a6; margin-right: 6px; }
+  .dot.ok { background: #3a9b5c; }
+  p { margin: 8px 0; }
+  .muted { color: #6f655c; font-size: 12.5px; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  button, a.btn { font: inherit; border-radius: 8px; padding: 7px 12px; border: 1px solid #e3d6c6; background: #fff; color: #2b2622; cursor: pointer; text-decoration: none; }
+  button.primary { background: #2F6BD8; border-color: #2F6BD8; color: #fff; }
+  button:disabled { opacity: .55; cursor: default; }
+</style>
+</head>
+<body>
+<header><img src="icons/icon48.png" alt=""><h1>Groundwork job finder</h1></header>
+<main>
+  <p id="conn"><span class="dot"></span><span>Checking…</span></p>
+  <p id="status" class="muted"></p>
+  <div class="row">
+    <button id="look" class="primary" type="button">Look now</button>
+    <a class="btn" href="http://127.0.0.1:8787/#/home" target="_blank" rel="noopener">Open Groundwork</a>
+  </div>
+  <p class="muted">It browses your saved searches in background tabs grouped under “Groundwork”, a few seconds per page. The tabs close when it’s done.</p>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>
