@@ -1,34 +1,72 @@
 # Groundwork
 
-An evidence-first job application helper that runs entirely on your Mac.
+An evidence-first job application helper. The AI runs on your Mac through [Ollama](https://ollama.com), and your evidence file and drafts stay on your Mac.
 
-You keep one verified **evidence file** about your career. For each job posting, Groundwork gives you an
-honest fit check (Strong fit, Normal stretch, Long shot or Knockout), then drafts a tailored, ATS-safe
-resume and a short cover letter built only from evidence you have confirmed. It checks the real PDF
-before you send it, and keeps a simple tracker of where every application stands.
+You keep one verified **evidence file** about your career. For each job posting, Groundwork gives you a
+fit check (Strong fit, Normal stretch, Long shot or Knockout), then drafts a tailored resume and a short
+cover letter built only from evidence you have confirmed. It reads the generated PDF back to check it,
+and keeps a simple tracker of where every application stands.
 
-Nothing leaves your computer: the AI runs locally through [Ollama](https://ollama.com).
+> **Status: early (v0.1).** It has been used on one Mac so far. It is written for macOS; the setup check has a
+> Linux fallback, but nothing has been tested there. Windows is not supported yet.
+
+## What you need
+
+- A Mac with enough memory for a local model. The built-in setup check suggests `gpt-oss:20b` for 16 GB and up,
+  `gemma3:12b` for 12 GB and `llama3.1:8b` for 8 GB. Smaller models make more mistakes.
+- [Ollama](https://ollama.com) installed, with a model pulled (Settings shows the exact command).
+- [uv](https://docs.astral.sh/uv/) to run the app (it installs Python 3.12 for you).
+- Google Chrome only if you want the optional job finder.
 
 ## Start it
 
-Double-click **Groundwork** in your `~/Groundwork` folder. It wakes Ollama if needed, starts the app in the
-background and opens it in your browser at <http://127.0.0.1:8787>. Double-click it again any time to
-bring the page back.
+```
+git clone <this repository>
+cd groundwork
+make run
+```
 
-(From a terminal: `cd ~/Groundwork/app && make run`.)
+It starts the app in the background and opens it in your browser at <http://127.0.0.1:8787>. A one-click
+installer for non-developers is planned and is not part of this version.
 
 ## How it works
 
 1. **Evidence** – import a resume, notes or an evidence bank (Markdown, Word, PDF, text or JSON).
-   Every imported item starts as *needs check*. Confirm what is true; only confirmed items are ever used.
-2. **New application** – paste the whole job posting. Groundwork reads it, matches each requirement to your
-   evidence and grades the fit in plain code (no AI guesswork in the grade).
+   Every imported item starts as *needs check*. Confirm what is true; only confirmed items are used.
+2. **New application** – paste the whole job posting. The local model reads it and matches each requirement to
+   your evidence. The fit grade is then calculated in code from those matches, not chosen by the model.
 3. **Drafts** – the local model picks and rewords your strongest confirmed bullets. Code then checks every
-   line: no new numbers, nothing from your "never claim" list, no stock phrases, no invented skills.
-   Anything that fails reverts to your own wording.
-4. **Pre-send checks** – the PDF is read back the way an applicant tracking system reads it: contact details,
-   dates, fonts, page count, banned phrases, must-haves, letter length and invented numbers.
+   line for new numbers, items on your "never claim" list, stock phrases and skills you have not confirmed.
+   A line that fails goes back to your own wording. These checks catch most invented details, not all:
+   **read every draft before you send it.**
+4. **Pre-send checks** – the PDF is read back the way a simple parser would read it: contact details,
+   dates, fonts, page count, banned phrases, must-haves, letter length and invented numbers. Passing the
+   checks does not guarantee that any particular applicant tracking system will read the file correctly.
 5. **Tracker** – mark each application Applied, Screening, Interview, Offer, Rejected or Not pursuing.
+
+Groundwork drafts from the facts you give it. It cannot promise interviews, and you are responsible for
+everything you submit. Groundwork never sends an application or an email for you.
+
+## Privacy: what stays on your computer and what does not
+
+**Stays on your computer**
+- Your evidence file, your applications and the generated files, in the data folder (see below).
+- The AI work. Drafting and fit checks run through Ollama on `127.0.0.1`. If you change the Ollama address in
+  Settings to another machine, your postings and evidence will be sent to that machine.
+- The app itself only listens on `127.0.0.1` and rejects requests from other websites.
+
+**Does leave your computer, only if you turn it on**
+- **Gmail reply check (off by default).** If you connect it, Groundwork logs in to Google over IMAP using a
+  Gmail app password and reads replies about your applications. It opens your mailbox read-only and stores
+  only the sender, subject, date and a short preview. The app password is kept in the macOS Keychain, or in a
+  user-only file if there is no keychain.
+- **Chrome job finder (off by default).** The extension opens your saved job-board searches in your own
+  Chrome, at a person's pace, and hands new postings to Groundwork on this computer. Those page visits go to
+  the job sites themselves (for example Job Bank, LinkedIn and employer careers pages). Chrome will list many
+  job-board sites when you load it, because it needs permission to read them. **Automated reading of LinkedIn
+  may break LinkedIn's terms of use. Check them and decide for yourself before you enable that option.**
+
+Downloading Ollama and its models also uses the network, outside of Groundwork.
 
 ## Where things live
 
@@ -39,9 +77,12 @@ bring the page back.
 | Settings, history, model log | `~/Groundwork/data/groundwork.db` |
 | Server log | `~/Groundwork/data/server.log` |
 
+Set `GROUNDWORK_DATA` to use a different data folder. Back up the evidence file with `make backup` (copies go to a `backups` folder inside the data folder).
+
 ## Models
 
-Default: `gpt-oss:20b` for reading postings and for writing. Change models in **Settings**.
+Default: `gpt-oss:20b` for reading postings and for writing. Change models in **Settings**. The build log
+records models that looped, refused or invented details, so use a larger model if you can.
 
 ## For developers
 
@@ -49,3 +90,7 @@ Default: `gpt-oss:20b` for reading postings and for writing. Change models in **
 - `make test` runs the test suite; `make lint` runs ruff.
 - Specs for every module are in `specs/`, model prompts in `prompts/`, project rules in `AGENTS.md`.
 - `docs/BUILD_LOG.md` records which local model wrote each file and what the reviewer changed.
+
+## License
+
+MIT. See `LICENSE`.

@@ -1,4 +1,6 @@
-UV ?= $(HOME)/Library/Python/3.9/bin/uv
+# Run these from the folder that contains this Makefile. Needs uv: https://docs.astral.sh/uv/
+UV ?= uv
+DATA ?= $(if $(GROUNDWORK_DATA),$(GROUNDWORK_DATA),$(HOME)/Groundwork/data)
 .PHONY: run check test lint backup
 run:
 	$(UV) run python -m groundwork
@@ -8,4 +10,4 @@ lint:
 	$(UV) run ruff check src tests
 check: lint test
 backup:
-	@mkdir -p $(HOME)/Groundwork/backups && cp $(HOME)/Groundwork/data/evidence.json $(HOME)/Groundwork/backups/evidence-$$(date +%Y%m%d-%H%M).json && echo "Backed up evidence file"
+	@mkdir -p "$(DATA)/backups" && cp "$(DATA)/evidence.json" "$(DATA)/backups/evidence-$$(date +%Y%m%d-%H%M).json" && echo "Backed up evidence file to $(DATA)/backups"

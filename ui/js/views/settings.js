@@ -42,7 +42,7 @@ export async function render(page) {
 
   const aiCard = h('div', {class: 'card'},
     h('div', {class: 'row spread'}, h('h2', {class: 'card-title'}, 'Local AI'), statusLine),
-    h('p', {class: 'card-sub'}, 'Groundwork uses Ollama on this Mac to read postings and write drafts. Nothing leaves your computer.'),
+    h('p', {class: 'card-sub'}, 'Groundwork uses Ollama on this Mac to read postings and write drafts. Your evidence and drafts are not sent anywhere, as long as the Ollama address below points at this computer.'),
     h('div', {class: 'stack'},
       h('label', {class: 'field'}, h('span', {}, 'Ollama address'), urlInput),
       h('div', {class: 'grid-2'},

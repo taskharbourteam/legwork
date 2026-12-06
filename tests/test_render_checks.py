@@ -67,7 +67,7 @@ def test_unfinished_credentials_never_read_as_finished(ev):
 
 
 def test_volunteer_work_after_paid_work_and_credentials_heading(ev):
-    from groundwork.models import Credential, Role
+    from groundwork.models import Role
     from groundwork.render import _education_heading
     ev.roles.append(Role(id="role-vol", employer="Red Cross", title="Volunteer Health Educator", start="2023-01",
                          end="", status="confirmed"))
