@@ -15,19 +15,28 @@ and keeps a simple tracker of where every application stands.
 - A Mac with enough memory for a local model. The built-in setup check suggests `gpt-oss:20b` for 16 GB and up,
   `gemma3:12b` for 12 GB and `llama3.1:8b` for 8 GB. Smaller models make more mistakes.
 - [Ollama](https://ollama.com) installed, with a model pulled (Settings shows the exact command).
-- [uv](https://docs.astral.sh/uv/) to run the app (it installs Python 3.12 for you).
+- [uv](https://docs.astral.sh/uv/) to run the app (the installer adds it for you, and it installs Python 3.12).
 - Google Chrome only if you want the optional job finder.
 
-## Start it
+## Install on a Mac (double-click)
+
+1. Download this repository as a zip and unzip it somewhere you will keep it (moving it later means running the installer again).
+2. **Right-click `Install Groundwork.command` and choose Open.** macOS warns that it is from an unidentified developer, because the file is not signed by Apple. Choose Open again to continue.
+3. The installer checks your Mac, says what it is about to do, then installs [uv](https://docs.astral.sh/uv/) if it is missing,
+   opens the Ollama download page if Ollama is missing, downloads a model that fits your memory (several GB), installs the
+   app's packages, and adds a Groundwork icon to Applications. It needs no administrator password, and it keeps a log in `~/Groundwork/install.log`.
+4. Open **Groundwork** from Applications. It starts Ollama if needed and opens in your browser at <http://127.0.0.1:8787>.
+
+The installer has been tried only in a test environment so far, not yet on a second Mac. If it stops, it says why and can be run again.
+To see what it would do without changing anything, run it with `GROUNDWORK_DRY_RUN=1` from Terminal.
+
+## Start it from a terminal (developers)
 
 ```
 git clone <this repository>
 cd groundwork
 make run
 ```
-
-It starts the app in the background and opens it in your browser at <http://127.0.0.1:8787>. A one-click
-installer for non-developers is planned and is not part of this version.
 
 ## How it works
 
