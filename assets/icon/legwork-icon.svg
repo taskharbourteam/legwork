@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3A78E6"/>
-      <stop offset="1" stop-color="#1D4F9F"/>
+      <stop offset="0" stop-color="#FFF3E6"/>
+      <stop offset="1" stop-color="#FDDDB8"/>
     </linearGradient>
   </defs>
   <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#tile)"/>
-  <path d="M356 236 V716 H690" fill="none" stroke="#FFFFFF" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"/>
-  <g fill="#F4A259"><ellipse cx="566" cy="488" rx="46" ry="66" transform="rotate(-8 566 512)"/><ellipse cx="566" cy="584" rx="35" ry="29" transform="rotate(-8 566 512)"/><ellipse cx="676" cy="304" rx="46" ry="66" transform="rotate(8 676 328)"/><ellipse cx="676" cy="400" rx="35" ry="29" transform="rotate(8 676 328)"/></g>
+  <g transform="translate(-24 44)">
+    <path d="M370 250 V680 H650" fill="none" stroke="#1B2A44" stroke-width="156" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M370 300 V680 H610" fill="none" stroke="#FFE9D2" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 58"/>
+    <path d="M708 296 c-46 0-84 37-84 83 c0 66 84 150 84 150 s84-84 84-150 c0-46-38-83-84-83z" fill="#F29A52"/>
+    <circle cx="708" cy="378" r="31" fill="#FFF3E6"/>
+  </g>
 </svg>
