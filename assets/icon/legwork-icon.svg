@@ -1,22 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFF6EC"/>
-      <stop offset="0.62" stop-color="#FFE3C2"/>
-      <stop offset="1" stop-color="#FCD3A6"/>
-    </linearGradient>
-    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#F8B46F"/>
-      <stop offset="1" stop-color="#EE8F45"/>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF1E2"/>
+      <stop offset="1" stop-color="#FDDDB8"/>
     </linearGradient>
   </defs>
-  <rect x="100" y="100" width="824" height="824" rx="186" fill="#FFE9D2"/>
-  <path d="M292 640 a220 220 0 0 1 440 0 z" fill="#F29A52"/>
-  <g stroke="#F4A259" stroke-width="40" stroke-linecap="round">
-    <line x1="512" y1="248" x2="512" y2="312"/>
-    <line x1="318" y1="328" x2="362" y2="372"/>
-    <line x1="706" y1="328" x2="662" y2="372"/>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#tile)"/>
+  <g transform="translate(-6 8)">
+    <path d="M470 616 a102 102 0 0 1 204 0 z" fill="#F29A52"/>
+    <g stroke="#F4A259" stroke-width="34" stroke-linecap="round">
+      <line x1="572" y1="440" x2="572" y2="486"/>
+      <line x1="466" y1="484" x2="498" y2="516"/>
+      <line x1="678" y1="484" x2="646" y2="516"/>
+    </g>
+    <path d="M360 252 V664 H690" fill="none" stroke="#2F6BD8" stroke-width="108" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="360" y1="780" x2="690" y2="780" stroke="#A9C3F2" stroke-width="30" stroke-linecap="round"/>
   </g>
-  <line x1="214" y1="656" x2="810" y2="656" stroke="#2F6BD8" stroke-width="44" stroke-linecap="round"/>
-  <line x1="350" y1="752" x2="674" y2="752" stroke="#A9C3F2" stroke-width="32" stroke-linecap="round"/>
 </svg>

@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon/icon-1024.png" alt="Legwork logo" width="120"></p>
+
 # Legwork
 
 An evidence-first job application helper. The AI runs on your Mac through [Ollama](https://ollama.com), and your evidence file and drafts stay on your Mac.

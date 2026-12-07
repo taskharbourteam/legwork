@@ -21,7 +21,7 @@ body{margin:0;font:10.6pt/1.5 Inter,system-ui,sans-serif;color:var(--ink);-webki
 .page:last-child{page-break-after:auto}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--ink3);margin-bottom:.22in}
 .brand{font-family:Fraunces,serif;font-weight:600;color:var(--ink);font-size:11pt;display:flex;align-items:center;gap:7px}
-.sun{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 50% 100%,var(--sun) 55%,transparent 56%);border-bottom:2px solid var(--primary)}
+.mk{display:inline-flex;width:22px;height:22px}.mk svg{width:22px;height:22px}
 .num{font-family:Fraunces,serif;font-size:10pt;color:var(--sun);font-weight:600;letter-spacing:.04em}
 h1{font-family:Fraunces,serif;font-weight:600;font-size:25pt;line-height:1.15;margin:0 0 .08in}
 h2{font-family:Fraunces,serif;font-weight:600;font-size:13pt;margin:.18in 0 .05in}
@@ -50,7 +50,7 @@ table.t{width:100%;border-collapse:collapse;font-size:9.6pt}table.t td{padding:5
 """
 
 def page(n, title, body, kicker=""):
-    return f"""<section class="page"><div class="top"><div class="brand"><span class="sun"></span>Legwork</div><div>Quickstart · page {n} of 10</div></div>
+    return f"""<section class="page"><div class="top"><div class="brand"><span class="mk"><svg viewBox="100 100 824 824" aria-hidden="true"><defs><linearGradient id="lw-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1E2"/><stop offset="1" stop-color="#FDDDB8"/></linearGradient></defs><rect x="100" y="100" width="824" height="824" rx="186" fill="url(#lw-g)"/> <g transform="translate(-6 8)"> <path d="M470 616 a102 102 0 0 1 204 0 z" fill="#F29A52"/> <g stroke="#F4A259" stroke-width="34" stroke-linecap="round"> <line x1="572" y1="440" x2="572" y2="486"/> <line x1="466" y1="484" x2="498" y2="516"/> <line x1="678" y1="484" x2="646" y2="516"/> </g> <path d="M360 252 V664 H690" fill="none" stroke="#2F6BD8" stroke-width="108" stroke-linecap="round" stroke-linejoin="round"/> <line x1="360" y1="780" x2="690" y2="780" stroke="#A9C3F2" stroke-width="30" stroke-linecap="round"/> </g></svg></span>Legwork</div><div>Quickstart · page {n} of 10</div></div>
 {('<div class="num">'+kicker+'</div>') if kicker else ''}<h1>{title}</h1>{body}
 <div class="foot"><span>Early version, v0.1 · Mac only · everything runs on your computer</span><span>github.com/taskharbourteam/legwork</span></div></section>"""
 
