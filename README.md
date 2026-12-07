@@ -56,6 +56,8 @@ make run
 Groundwork drafts from the facts you give it. It cannot promise interviews, and you are responsible for
 everything you submit. Groundwork never sends an application or an email for you.
 
+See also [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) and the [illustrated quickstart](docs/guide/Groundwork-Quickstart.pdf).
+
 ## Privacy: what stays on your computer and what does not
 
 **Stays on your computer**
