@@ -102,6 +102,8 @@ records models that looped, refused or invented details, so use a larger model i
 - Specs for every module are in `specs/`, model prompts in `prompts/`, project rules in `AGENTS.md`.
 - `docs/BUILD_LOG.md` records which local model wrote each file and what the reviewer changed.
 
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for font licences.
+
 ## License
 
 MIT. See `LICENSE`.
