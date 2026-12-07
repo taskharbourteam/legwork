@@ -2,8 +2,8 @@ import time
 
 from fastapi.testclient import TestClient
 
-from groundwork.api import create_app
-from groundwork.store import Store
+from legwork.api import create_app
+from legwork.store import Store
 
 from conftest import POSTING_TEXT, FakeLLM
 
@@ -61,7 +61,7 @@ def test_full_flow(tmp_path):
 
 
 def test_work_interrupted_by_a_restart_is_marked_for_retry(tmp_path):
-    from groundwork.models import Application
+    from legwork.models import Application
     store = Store(tmp_path)
     store.save_application(Application(id="a1", created="2026-12-01T09:00:00", updated="2026-12-01T09:00:00",
                                        posting_text="x" * 300, pipeline="drafting", stage="Writing your cover letter"))
@@ -71,7 +71,7 @@ def test_work_interrupted_by_a_restart_is_marked_for_retry(tmp_path):
 
 
 def test_shutdown_endpoint_and_no_cache_header(tmp_path, monkeypatch):
-    import groundwork.api as api_mod
+    import legwork.api as api_mod
     calls = []
     monkeypatch.setattr(api_mod.threading, "Timer", lambda delay, fn: type("T", (), {"start": lambda self: calls.append(delay)})())
     client = TestClient(create_app(Store(tmp_path), llm_factory=lambda s, role: FakeLLM()))

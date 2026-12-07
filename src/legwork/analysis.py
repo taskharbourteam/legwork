@@ -4,7 +4,7 @@ from typing import Callable, List, Literal, Optional, Tuple
 
 from pydantic import BaseModel, Field
 
-from groundwork.models import (
+from legwork.models import (
     Posting,
     Requirement,
     RequirementMatch,
@@ -16,12 +16,12 @@ from groundwork.models import (
     Role,
     format_range,
 )
-from groundwork.render import _plain_words
-from groundwork.verify import BANNED_PHRASES, numbers_in, split_sentences, verify_plan, verify_letter
-from groundwork.verdict import grade, years_for_roles
-from groundwork.llm import LLM
-from groundwork.trim import trim_unsupported
-from groundwork.ground import drop_ungrounded
+from legwork.render import _plain_words
+from legwork.verify import BANNED_PHRASES, numbers_in, split_sentences, verify_plan, verify_letter
+from legwork.verdict import grade, years_for_roles
+from legwork.llm import LLM
+from legwork.trim import trim_unsupported
+from legwork.ground import drop_ungrounded
 
 # Draft schemas (what the model fills in; code turns them into real models)
 class RequirementDraft(BaseModel):
@@ -442,7 +442,7 @@ def _truthful_headline(headline: str, ev: EvidenceFile) -> str:
 
 def _lessons() -> str:
     """Rules learned from reviewing many drafts (prompts/lessons.md); empty when the file is absent."""
-    from groundwork.llm import PROMPTS_DIR
+    from legwork.llm import PROMPTS_DIR
     try:
         t = (PROMPTS_DIR / "lessons.md").read_text(encoding="utf-8").strip()
     except OSError:

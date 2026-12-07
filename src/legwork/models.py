@@ -84,7 +84,7 @@ class ScreenerAnswer(BaseModel):
     answer: str
 
 class EvidenceFile(BaseModel):
-    schema_version: str = "groundwork/1"
+    schema_version: str = "legwork/1"
     contact: Contact = Field(default_factory=Contact)
     headline: str = ""
     summary: str = ""
@@ -445,8 +445,8 @@ class Application(BaseModel):
     source: Literal["cold", "referral", "recruiter", "alert"] = "cold"
     applied_on: str = ""
     posting_url: str = ""
-    found_on: str = ""      # the job board Groundwork found it on, if it did
-    auto: bool = False      # drafted by Groundwork on its own, from a found job that graded well
+    found_on: str = ""      # the job board Legwork found it on, if it did
+    auto: bool = False      # drafted by Legwork on its own, from a found job that graded well
     prep: List[PrepItem] = Field(default_factory=list)
     prep_state: Literal["", "working", "ready", "error"] = ""
     followups_done: List[str] = Field(default_factory=list)
@@ -527,7 +527,7 @@ class DiscoverySettings(BaseModel):
 
 
 class FoundJob(BaseModel):
-    """A job Groundwork saw on a board. Kept so it is never opened twice, and so the list can explain itself."""
+    """A job Legwork saw on a board. Kept so it is never opened twice, and so the list can explain itself."""
     id: str                       # "<board>:<the board's own job id>"
     board: Board
     url: str = ""
@@ -558,5 +558,5 @@ class FoundJob(BaseModel):
     app_id: Optional[str] = None
     rating: Literal["", "yes", "no"] = ""   # the person's own call: would they apply? Used to measure the filter
     rated: str = ""
-    tries: int = 0                # times Groundwork asked the extension to open it
+    tries: int = 0                # times Legwork asked the extension to open it
     opened: str = ""              # when it last did

@@ -12,6 +12,6 @@ labels: bug
 
 **Which model?** (Settings > This computer)
 
-**Logs** (optional): `~/Groundwork/install.log` or `~/Groundwork/data/server.log`. Open them first and remove anything private.
+**Logs** (optional): `~/Legwork/install.log` or `~/Legwork/data/server.log`. Open them first and remove anything private.
 
 > Please do not paste your résumé, evidence file or job postings you want to keep private.

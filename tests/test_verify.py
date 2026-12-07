@@ -1,5 +1,5 @@
-from groundwork.models import BulletChoice, RolePlan, TailorPlan
-from groundwork.verify import (count_words, find_banned, has_term, normalize_number, numbers_in,
+from legwork.models import BulletChoice, RolePlan, TailorPlan
+from legwork.verify import (count_words, find_banned, has_term, normalize_number, numbers_in,
                                verify_letter, verify_plan)
 
 
@@ -55,14 +55,14 @@ def test_verify_letter(ev):
 
 
 def test_setbacks_are_caught_but_positive_results_are_not():
-    from groundwork.verify import find_setbacks
+    from legwork.verify import find_setbacks
     assert find_setbacks("kept 95%+ SLA for a quarter before dropping to ~85% as volume climbed") == ["before dropping to"]
     assert find_setbacks("Reduced churn by 6% and cut dispatches by 20%") == []
     assert find_setbacks("Coursework toward B.Sc., Biology (three years completed)") == []
 
 
 def test_knockout_terms_match_loosely():
-    from groundwork.verify import mentions
+    from legwork.verify import mentions
     assert mentions("Salesforce Certified Administrator certification (required)", "Salesforce Administrator certification")
     assert mentions("Rotating night shift work", "night shifts")
     assert mentions("Fluent French and English", "French")
@@ -71,8 +71,8 @@ def test_knockout_terms_match_loosely():
 
 
 def test_reworded_skill_maps_to_confirmed_skill(ev):
-    from groundwork.models import Skill, TailorPlan
-    from groundwork.verify import verify_plan
+    from legwork.models import Skill, TailorPlan
+    from legwork.verify import verify_plan
     ev.skills.append(Skill(id="sk-epic", name="Clinical Documentation (Epic EMR)", status="confirmed"))
     plan = TailorPlan(headline="", summary="", skills=["Epic EMR Documentation", "Underwater Welding"], hiring_problem="", roles=[])
     out, notes = verify_plan(plan, ev)

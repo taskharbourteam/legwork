@@ -17,7 +17,7 @@ async function draw() {
     ok = res.ok;
   } catch (e) { ok = false; }
   conn.querySelector('.dot').className = 'dot' + (ok ? ' ok' : '');
-  conn.querySelector('span:last-child').textContent = ok ? 'Connected to Groundwork' : 'Groundwork isn’t running. Open it, then try again.';
+  conn.querySelector('span:last-child').textContent = ok ? 'Connected to Legwork' : 'Legwork isn’t running. Open it, then try again.';
   look.disabled = !ok;
   const s = await chrome.storage.local.get(['status', 'statusAt', 'lastRun']);
   const parts = [];

@@ -1,6 +1,6 @@
 """Read-only Gmail check: find replies from employers and suggest tracker updates.
 
-Groundwork signs in to Gmail over IMAP with an app password the person creates for it. It only reads:
+Legwork signs in to Gmail over IMAP with an app password the person creates for it. It only reads:
 mailboxes are opened read-only (EXAMINE) and messages fetched with BODY.PEEK, so nothing is marked read,
 moved, labelled or sent. Only emails that look like replies to job applications are kept, and only their
 sender, subject, date and a short snippet."""
@@ -114,7 +114,7 @@ def friendly_login_error(err: Exception) -> MailError:
     if isinstance(err, (socket.timeout, TimeoutError)):
         return MailError("Gmail didn't answer in time. Check your internet connection and try again.")
     if isinstance(err, (socket.gaierror, ConnectionError, OSError)) and not isinstance(err, imaplib.IMAP4.error):
-        return MailError("Groundwork couldn't reach Gmail. Check your internet connection and try again.")
+        return MailError("Legwork couldn't reach Gmail. Check your internet connection and try again.")
     if "Application-specific password required" in text or "application-specific" in text.lower():
         return MailError("Gmail needs an app password here, not your normal Google password. "
                          "Create one at myaccount.google.com/apppasswords and paste that instead.")
@@ -151,7 +151,7 @@ class GmailClient:
         except Exception as e:
             self.close()
             if self.aborted:
-                raise MailError("Gmail took too long to answer. Groundwork will try again later.") from None
+                raise MailError("Gmail took too long to answer. Legwork will try again later.") from None
             raise friendly_login_error(e) from None
         return self
 
@@ -159,9 +159,9 @@ class GmailClient:
         self.close()
         if exc_type is not None and not issubclass(exc_type, MailError):
             if self.aborted:
-                raise MailError("Gmail took too long to answer. Groundwork will try again later.") from None
+                raise MailError("Gmail took too long to answer. Legwork will try again later.") from None
             if issubclass(exc_type, (OSError, imaplib.IMAP4.error, EOFError)):
-                raise MailError("The connection to Gmail dropped part way through. Groundwork will try again "
+                raise MailError("The connection to Gmail dropped part way through. Legwork will try again "
                                 "later.") from None
 
     def _abort(self) -> None:

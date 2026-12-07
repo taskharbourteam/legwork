@@ -42,7 +42,7 @@ export async function render(page) {
 
   const aiCard = h('div', {class: 'card'},
     h('div', {class: 'row spread'}, h('h2', {class: 'card-title'}, 'Local AI'), statusLine),
-    h('p', {class: 'card-sub'}, 'Groundwork uses Ollama on this Mac to read postings and write drafts. Your evidence and drafts are not sent anywhere, as long as the Ollama address below points at this computer.'),
+    h('p', {class: 'card-sub'}, 'Legwork uses Ollama on this Mac to read postings and write drafts. Your evidence and drafts are not sent anywhere, as long as the Ollama address below points at this computer.'),
     h('div', {class: 'stack'},
       h('label', {class: 'field'}, h('span', {}, 'Ollama address'), urlInput),
       h('div', {class: 'grid-2'},
@@ -56,31 +56,31 @@ export async function render(page) {
     h('p', {class: 'card-sub'}, 'Your evidence, applications and generated files live in this folder:'),
     h('code', {class: 'path'}, health.data_dir || ''),
     h('div', {class: 'row', style: 'margin-top:16px'},
-      h('a', {class: 'btn btn-secondary', href: '/api/evidence/export?format=groundwork', download: ''}, icon('download'), 'Export evidence (Groundwork)'),
+      h('a', {class: 'btn btn-secondary', href: '/api/evidence/export?format=legwork', download: ''}, icon('download'), 'Export evidence (Legwork)'),
       h('a', {class: 'btn btn-ghost', href: '/api/evidence/export?format=jsonresume', download: ''}, icon('download'), 'Export as JSON Resume')));
 
   const privacyCard = h('div', {class: 'card soft'},
     h('h2', {class: 'card-title'}, 'Privacy'),
     h('ul', {class: 'ticks'},
       ['The AI runs on this computer with Ollama. Your evidence and drafts stay here.',
-       'If you connect Gmail, Groundwork reads replies about your applications from Google, and keeps only the sender, subject, date and a short preview.',
-       'If you add job board searches, Groundwork’s Chrome extension reads those search pages and the new postings in your own Chrome, and hands them only to Groundwork on this computer.',
+       'If you connect Gmail, Legwork reads replies about your applications from Google, and keeps only the sender, subject, date and a short preview.',
+       'If you add job board searches, Legwork’s Chrome extension reads those search pages and the new postings in your own Chrome, and hands them only to Legwork on this computer.',
        'Nothing is ever sent or submitted for you.']
         .map(t => h('li', {}, icon('check', 16), h('span', {}, t)))));
 
-  const stopBtn = h('button', {class: 'btn btn-secondary', type: 'button'}, 'Stop Groundwork');
+  const stopBtn = h('button', {class: 'btn btn-secondary', type: 'button'}, 'Stop Legwork');
   let armed = false;
   stopBtn.addEventListener('click', async () => {
-    if (!armed) { armed = true; stopBtn.textContent = 'Click again to stop'; setTimeout(() => { armed = false; stopBtn.textContent = 'Stop Groundwork'; }, 4000); return; }
+    if (!armed) { armed = true; stopBtn.textContent = 'Click again to stop'; setTimeout(() => { armed = false; stopBtn.textContent = 'Stop Legwork'; }, 4000); return; }
     try { await api.post('/shutdown', {}); } catch (e) { /* the server may close before answering */ }
     page.replaceChildren(h('div', {class: 'card sun hero'}, h('div', {class: 'hero-text'},
-      h('h2', {class: 'card-title'}, 'Groundwork has stopped'),
-      h('p', {}, 'You can close this tab. Open Groundwork again whenever you want to pick up where you left off.'))));
+      h('h2', {class: 'card-title'}, 'Legwork has stopped'),
+      h('p', {}, 'You can close this tab. Open Legwork again whenever you want to pick up where you left off.'))));
   });
   const stopCard = h('div', {class: 'card'},
     h('div', {class: 'row spread'},
       h('div', {}, h('h2', {class: 'card-title'}, 'Finished for now?'),
-        h('p', {class: 'card-sub'}, 'Groundwork keeps running quietly in the background. Stop it when you are done; your work is saved.')),
+        h('p', {class: 'card-sub'}, 'Legwork keeps running quietly in the background. Stop it when you are done; your work is saved.')),
       stopBtn));
 
   const gmailCard = h('div', {class: 'card', id: 'gmail'});
@@ -92,7 +92,7 @@ export async function render(page) {
     try {
       const current = await api.get('/settings');
       await api.put('/settings', {...current, [key]: name});
-      toast(`Groundwork will use ${name}`);
+      toast(`Legwork will use ${name}`);
     } catch (e) { toast(e.message, 'bad'); }
   };
   const machineCard = await setupCard(useModel);
@@ -127,7 +127,7 @@ function drawGmail(card, g, replacing = false) {
     g.connected ? 'Connected' : 'Not connected');
   const head = h('div', {class: 'row spread'}, h('h2', {class: 'card-title'}, 'Gmail'), pill);
   const sub = h('p', {class: 'card-sub'},
-    'Groundwork can watch your Gmail for replies to your applications (receipts, interview requests, rejections, offers) and suggest tracker updates for you to accept. It only reads. It never sends, deletes, moves or marks anything as read.');
+    'Legwork can watch your Gmail for replies to your applications (receipts, interview requests, rejections, offers) and suggest tracker updates for you to accept. It only reads. It never sends, deletes, moves or marks anything as read.');
 
   if (g.connected && !replacing) {
     card.replaceChildren(head, sub, connectedView(card, g));
@@ -166,15 +166,15 @@ function setupView(card, g, replacing) {
         h('p', {}, 'Google only offers app passwords when 2-Step Verification is on. If it already is, skip ahead.'),
         extLink(GOOGLE_2SV, 'Open 2-Step Verification'))),
       h('li', {}, h('div', {},
-        h('h3', {}, 'Create an app password for Groundwork'),
-        h('p', {}, 'Type “Groundwork” as the app name and press Create. Google shows 16 letters in four groups. Copy them. Google shows them only once.'),
+        h('h3', {}, 'Create an app password for Legwork'),
+        h('p', {}, 'Type “Legwork” as the app name and press Create. Google shows 16 letters in four groups. Copy them. Google shows them only once.'),
         extLink(GOOGLE_APP_PASSWORDS, 'Open App passwords'))),
       h('li', {}, h('div', {class: 'stack'},
         h('h3', {}, 'Paste it here'),
         h('div', {class: 'grid-2'},
           h('label', {class: 'field'}, h('span', {}, 'Gmail address'), address),
           h('label', {class: 'field'}, h('span', {}, 'App password'), pw)),
-        h('p', {class: 'hint', id: 'pw-hint'}, `Groundwork checks it with Google, then keeps it in ${g.stored_in || 'a safe place on this computer'}. Spaces don’t matter.`),
+        h('p', {class: 'hint', id: 'pw-hint'}, `Legwork checks it with Google, then keeps it in ${g.stored_in || 'a safe place on this computer'}. Spaces don’t matter.`),
         err,
         h('div', {class: 'row'}, connect, cancel)))),
     h('div', {class: 'callout info'}, icon('lock'), h('div', {},
@@ -216,7 +216,7 @@ function connectedView(card, g) {
       h('dt', {}, 'Waiting for you'), h('dd', {}, g.waiting ? h('a', {href: '#/home'}, `${g.waiting} ${g.waiting === 1 ? 'reply' : 'replies'} on Home`) : 'Nothing'),
       h('dt', {}, 'App password'), h('dd', {}, `Kept in ${g.stored_in}`)),
     h('div', {class: 'toggle-row'}, h('label', {class: 'toggle-row', for: 'gmail-auto'}, auto, 'Check Gmail automatically'), every,
-      h('span', {class: 'hint'}, 'while Groundwork is running.')),
+      h('span', {class: 'hint'}, 'while Legwork is running.')),
     h('div', {class: 'row', style: 'margin-top:16px'}, check, replace, disconnect));
 }
 

@@ -72,7 +72,7 @@ export function replyRow(item, apps, onDone) {
       h('div', {class: 'mail-subject'}, item.subject || '(no subject)'),
       item.snippet ? h('div', {class: 'mail-snippet'}, item.snippet) : null,
       about ? h('div', {class: 'mail-about-line'}, h('span', {class: 'muted small'}, 'About '), about)
-            : h('div', {class: 'mail-about-line muted small'}, 'Groundwork couldn’t tell which application this is about.')),
+            : h('div', {class: 'mail-about-line muted small'}, 'Legwork couldn’t tell which application this is about.')),
     h('div', {class: 'mail-actions'}, ...actions, gmailLink(item)));
 }
 

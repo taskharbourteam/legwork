@@ -1,4 +1,4 @@
-"""Groundwork drafts applications overnight for found jobs that graded well."""
+"""Legwork drafts applications overnight for found jobs that graded well."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ import threading
 from datetime import datetime, date, timedelta
 from typing import Callable
 
-from groundwork import analysis, checks, discovery, render
-from groundwork.models import Application, FoundJob, Settings
-from groundwork.store import Store
+from legwork import analysis, checks, discovery, render
+from legwork.models import Application, FoundJob, Settings
+from legwork.store import Store
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +29,7 @@ def start_from_found(store: Store, job: FoundJob) -> Application:
     if not job.verdict or not job.posting:
         raise ValueError("No fit check yet")
     if len(job.text or "") < discovery.MIN_TEXT:
-        raise ValueError("Groundwork only has a short summary of this job. Open the "
+        raise ValueError("Legwork only has a short summary of this job. Open the "
                          "posting, copy all of it, and paste it into a new application.")
     if job.app_id and store.get_application(job.app_id):
         return store.get_application(job.app_id)

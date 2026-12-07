@@ -1,4 +1,4 @@
-"""Will Groundwork run well on this computer? Ollama, installed models, memory, and which model to use.
+"""Will Legwork run well on this computer? Ollama, installed models, memory, and which model to use.
 
 The only network call goes to the local Ollama."""
 
@@ -12,7 +12,7 @@ from typing import Any
 
 import httpx
 
-from groundwork.models import Settings
+from legwork.models import Settings
 
 logger = logging.getLogger(__name__)
 
@@ -132,7 +132,7 @@ def check(
                 messages.append(
                     {
                         "level": "warn",
-                        "text": "Under 12 GB of memory: use a small model and keep other apps closed while Groundwork works.",
+                        "text": "Under 12 GB of memory: use a small model and keep other apps closed while Legwork works.",
                     }
                 )
 
@@ -140,7 +140,7 @@ def check(
         messages.append(
             {
                 "level": "ok",
-                "text": "Everything Groundwork needs is in place.",
+                "text": "Everything Legwork needs is in place.",
             }
         )
 

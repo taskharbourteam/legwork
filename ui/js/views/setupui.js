@@ -1,7 +1,7 @@
 import { api } from '../api.js';
 import { h, icon, toast, busy } from '../dom.js';
 
-// "Will Groundwork run well on this computer?" for the Settings page.
+// "Will Legwork run well on this computer?" for the Settings page.
 // First draft by devstral (v4-setup); rewritten by the coordinator: element attributes, busy buttons, in-place refresh.
 
 async function copy(text) {
@@ -17,7 +17,7 @@ function button(label, cls, onClick, iconName) {
 function shell(...children) {
   return h('div', {class: 'card', id: 'machine'},
     h('h2', {class: 'card-title'}, 'This computer'),
-    h('p', {class: 'card-sub'}, 'Groundwork runs its AI on this computer. Here’s whether everything it needs is in place.'),
+    h('p', {class: 'card-sub'}, 'Legwork runs its AI on this computer. Here’s whether everything it needs is in place.'),
     ...children);
 }
 

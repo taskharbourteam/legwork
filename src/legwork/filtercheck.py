@@ -9,9 +9,9 @@ import logging
 from datetime import datetime, timedelta
 from typing import Any
 
-from groundwork import discovery
-from groundwork.models import DiscoverySettings, EvidenceFile, FoundJob
-from groundwork.store import Store
+from legwork import discovery
+from legwork.models import DiscoverySettings, EvidenceFile, FoundJob
+from legwork.store import Store
 
 logger = logging.getLogger(__name__)
 

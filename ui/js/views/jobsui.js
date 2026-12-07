@@ -1,7 +1,7 @@
 import { api } from '../api.js';
 import { h, icon, toast, busy, gradePill } from '../dom.js';
 
-// Jobs Groundwork found on job boards: the "Today's jobs" card on Home, and the "Job boards" card in Settings.
+// Jobs Legwork found on job boards: the "Today's jobs" card on Home, and the "Job boards" card in Settings.
 
 const GRADE_ORDER = {strong: 0, stretch: 1, 'long-shot': 2, knockout: 3};
 const DISMISS_REASONS = ['Not interested', 'Wrong location', 'Pay too low', 'Wrong level', 'Applied elsewhere'];
@@ -76,7 +76,7 @@ function checkButton(j, done, label = 'Check fit') {
   b.addEventListener('click', () => busy(b, async () => {
     try {
       const r = await api.post(`/found/${encodeURIComponent(j.id)}/check`, {});
-      toast(r.state === 'reading' ? 'Groundwork will open the posting in Chrome, then check it' : 'Added to the front of the line');
+      toast(r.state === 'reading' ? 'Legwork will open the posting in Chrome, then check it' : 'Added to the front of the line');
       done();
     } catch (e) { toast(e.message, 'bad'); }
   }));
@@ -150,7 +150,7 @@ export function todayCard(found, refresh, evStats = null) {
   if (!st.searches.length) {
     return h('div', {class: 'card soft'}, h('div', {class: 'row spread'},
       h('div', {}, h('h2', {class: 'card-title'}, 'Find fresh jobs every day'),
-        h('p', {class: 'card-sub'}, 'Save your Job Bank, CareerBeacon, CareerHound or LinkedIn searches. Groundwork looks through them in your own Chrome a few times a day and fit-checks the new ones on this computer.')),
+        h('p', {class: 'card-sub'}, 'Save your Job Bank, CareerBeacon, CareerHound or LinkedIn searches. Legwork looks through them in your own Chrome a few times a day and fit-checks the new ones on this computer.')),
       h('a', {class: 'btn btn-secondary', href: '#/settings/boards'}, 'Set up job boards')));
   }
   const ready = sortJobs(jobs.filter(j => j.state === 'ready' && j.grade !== 'knockout'));
@@ -163,7 +163,7 @@ export function todayCard(found, refresh, evStats = null) {
   look.addEventListener('click', () => busy(look, async () => {
     try {
       await api.post('/discovery/run', {});
-      toast(st.extension.connected ? 'Groundwork will start looking within a minute' : 'Queued. Groundwork looks once Chrome and its job finder are running');
+      toast(st.extension.connected ? 'Legwork will start looking within a minute' : 'Queued. Legwork looks once Chrome and its job finder are running');
       refresh();
     } catch (e) { toast(e.message, 'bad'); }
   }));
@@ -174,12 +174,12 @@ export function todayCard(found, refresh, evStats = null) {
   const checking = working.filter(j => j.state === 'queued' || j.state === 'checking').length;
   const subline = ready.length
     ? `${ready.length} worth a look from the last two days${checking ? `, ${checking} more being checked` : ''}.`
-    : checking ? `${checking} new job${checking === 1 ? '' : 's'} being fit-checked on this computer.` : 'No new jobs that fit yet. Groundwork keeps looking.';
+    : checking ? `${checking} new job${checking === 1 ? '' : 's'} being fit-checked on this computer.` : 'No new jobs that fit yet. Legwork keeps looking.';
 
   const warn = !st.extension.connected
     ? h('div', {class: 'callout warn'}, icon('alert'), h('div', {},
         h('strong', {}, 'Chrome’s job finder isn’t connected. '),
-        'Groundwork browses your searches through a small Chrome extension. ',
+        'Legwork browses your searches through a small Chrome extension. ',
         h('a', {href: '#/settings/boards'}, 'Set it up in Settings')))
     : null;
   const conf = evStats ? (evStats.confirmed || 0) : null;
@@ -191,7 +191,7 @@ export function todayCard(found, refresh, evStats = null) {
         h('a', {href: '#/evidence'}, 'Confirm your evidence')))
     : null;
   const lanes = !st.lanes.length
-    ? h('p', {class: 'hint'}, 'Tip: add your target lanes under Evidence → Preferences, so Groundwork opens and checks the likeliest jobs first.')
+    ? h('p', {class: 'hint'}, 'Tip: add your target lanes under Evidence → Preferences, so Legwork opens and checks the likeliest jobs first.')
     : null;
   const errs = (st.last_summary && st.last_summary.errors) || [];
 
@@ -232,7 +232,7 @@ export function drawBoards(card, st) {
     st.extension.connected ? 'Chrome job finder connected' : 'Chrome job finder not connected');
   const head = h('div', {class: 'row spread'}, h('h2', {class: 'card-title'}, 'Job boards'), pill);
   const intro = h('p', {class: 'card-sub'},
-    'Groundwork looks through your saved searches in your own Chrome, signed in as you, a few seconds per page. It opens only jobs posted in the last day that it hasn’t seen, and fit-checks them with the AI on this computer. It never applies for you.');
+    'Legwork looks through your saved searches in your own Chrome, signed in as you, a few seconds per page. It opens only jobs posted in the last day that it hasn’t seen, and fit-checks them with the AI on this computer. It never applies for you.');
 
   // Saved searches
   const rows = st.searches.map(s => {
@@ -269,8 +269,8 @@ export function drawBoards(card, st) {
     h('div', {class: 'row'}, add,
       h('span', {class: 'hint'}, 'Search on ', ...BOARD_LINKS.flatMap(([t, u], i) =>
         [i ? (i === BOARD_LINKS.length - 1 ? ' or ' : ', ') : '', h('a', {href: u, target: '_blank', rel: 'noopener'}, t)]),
-        ', then copy the address of the results page. Groundwork switches on “newest first” and “last day” for you.')),
-    h('p', {class: 'hint'}, 'You can also watch an employer’s own careers page. Paste it if it’s on Greenhouse, Lever, Ashby, SmartRecruiters or Workday (the address contains greenhouse.io, lever.co, ashbyhq.com, smartrecruiters.com or myworkdayjobs.com). Groundwork reads their job list directly, without opening tabs.'));
+        ', then copy the address of the results page. Legwork switches on “newest first” and “last day” for you.')),
+    h('p', {class: 'hint'}, 'You can also watch an employer’s own careers page. Paste it if it’s on Greenhouse, Lever, Ashby, SmartRecruiters or Workday (the address contains greenhouse.io, lever.co, ashbyhq.com, smartrecruiters.com or myworkdayjobs.com). Legwork reads their job list directly, without opening tabs.'));
 
   // LinkedIn
   const li = h('input', {type: 'checkbox', checked: st.linkedin ? 'checked' : null});
@@ -280,7 +280,7 @@ export function drawBoards(card, st) {
   const linkedin = h('div', {class: 'callout warn'}, icon('alert'), h('div', {},
     h('strong', {}, 'About LinkedIn. '),
     'LinkedIn’s ', h('a', {href: 'https://www.linkedin.com/legal/user-agreement', target: '_blank', rel: 'noopener'}, 'User Agreement'),
-    ' forbids bots and browser add-ons that copy its pages. Groundwork reads only your saved LinkedIn searches, slowly and signed in as you, but that doesn’t make it allowed, and LinkedIn can restrict accounts it suspects. It’s your call.',
+    ' forbids bots and browser add-ons that copy its pages. Legwork reads only your saved LinkedIn searches, slowly and signed in as you, but that doesn’t make it allowed, and LinkedIn can restrict accounts it suspects. It’s your call.',
     h('label', {class: 'toggle-row', style: 'margin-top:8px'}, li, h('span', {}, 'Include my LinkedIn searches'))));
 
   // Schedule and rules
@@ -313,7 +313,7 @@ export function drawBoards(card, st) {
       h('label', {class: 'field'}, h('span', {}, 'Skip jobs posted more than this many hours ago'), maxAge),
       h('label', {class: 'field'}, h('span', {}, 'Fit checks per day (about 50 seconds each)'), daily)),
     h('h3', {}, 'Drafts while you’re away'),
-    h('p', {class: 'hint'}, 'Groundwork can write the resume and letter for the best new matches on its own, from confirmed evidence only, so they’re waiting when you sit down. It never submits or sends anything.'),
+    h('p', {class: 'hint'}, 'Legwork can write the resume and letter for the best new matches on its own, from confirmed evidence only, so they’re waiting when you sit down. It never submits or sends anything.'),
     h('div', {class: 'grid-2'},
       h('label', {class: 'field'}, h('span', {}, 'Drafts per day (0 turns this off)'), autoN),
       h('label', {class: 'toggle-row'}, autoStretch, h('span', {}, 'Include stretch fits, not just strong ones'))),
@@ -327,10 +327,10 @@ export function drawBoards(card, st) {
     h('li', {}, h('div', {}, h('h3', {}, 'Open Chrome’s extensions page'),
       h('p', {}, 'In Chrome, type ', h('code', {}, 'chrome://extensions'), ' in the address bar and press Return. Turn on ', h('strong', {}, 'Developer mode'), ' (top right).'))),
     h('li', {}, h('div', {}, h('h3', {}, 'Load the job finder'),
-      h('p', {}, 'Click ', h('strong', {}, 'Load unpacked'), ' and choose the ', h('code', {}, 'extension'), ' folder inside Groundwork’s app folder:'),
-      h('code', {class: 'path'}, st.extension_dir || 'Groundwork/app/extension'))),
+      h('p', {}, 'Click ', h('strong', {}, 'Load unpacked'), ' and choose the ', h('code', {}, 'extension'), ' folder inside Legwork’s app folder:'),
+      h('code', {class: 'path'}, st.extension_dir || 'Legwork/app/extension'))),
     h('li', {}, h('div', {}, h('h3', {}, 'Pin it (optional)'),
-      h('p', {}, 'Pin “Groundwork job finder” from the puzzle-piece menu to see when it’s looking, or to start a look yourself.'))));
+      h('p', {}, 'Pin “Legwork job finder” from the puzzle-piece menu to see when it’s looking, or to start a look yourself.'))));
   const ext = st.extension.connected
     ? h('dl', {class: 'kv'}, h('dt', {}, 'Job finder'), h('dd', {}, `Connected${st.extension.version ? ` (version ${st.extension.version})` : ''}`),
         h('dt', {}, 'Last look'), h('dd', {}, st.last_run ? `${clock(st.last_run)}: ${(st.last_summary && st.last_summary.status) || ''}` : 'Not yet'),

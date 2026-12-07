@@ -8,8 +8,8 @@ from pypdf import PdfReader
 
 from datetime import date
 
-from groundwork.models import Application, CheckResult, EvidenceFile
-from groundwork import verify
+from legwork.models import Application, CheckResult, EvidenceFile
+from legwork import verify
 
 
 def pdf_text(path: Path) -> str:
@@ -132,7 +132,7 @@ def presend_checks(app: Application, ev: EvidenceFile, out_dir: Path) -> List[Ch
     today = date.today()
     role_date_nums |= {str(today.day), str(today.year)}
     posting_nums = verify.numbers_in(app.posting_text or "")   # numbers about the job are not claims about you
-    from groundwork.analysis import _career_facts   # lazy: analysis imports render, which imports this module's peers
+    from legwork.analysis import _career_facts   # lazy: analysis imports render, which imports this module's peers
     fact_nums = verify.numbers_in(_career_facts(ev))   # "12 years in total" is worked out from the role dates
     excluded = ev_nums | contact_nums | role_date_nums | posting_nums | fact_nums
     extras = all_nums - excluded

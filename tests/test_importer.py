@@ -3,7 +3,7 @@ import json
 
 from docx import Document
 
-from groundwork.importer import extract_text, from_json, import_evidence
+from legwork.importer import extract_text, from_json, import_evidence
 
 from conftest import SOURCE_NOTES, TODAY
 
@@ -61,7 +61,7 @@ def test_from_json(ev):
 
 
 def test_end_date_safety_net_reads_the_source():
-    from groundwork.importer import _end_from_source
+    from legwork.importer import _end_from_source
     src = ("| Mar 2024 – Jul 2024 | Team Manager — Process Improvement | Northwind |\n"
            "| Oct 2017 – Mar 2024 | Team Manager | Northwind |\n"
            "### Analyst (Jan 2020 – Present)\n")
@@ -72,7 +72,7 @@ def test_end_date_safety_net_reads_the_source():
 
 
 def test_unfinished_degree_never_overstates_or_reads_as_a_gap():
-    from groundwork.importer import CredDraft, _credential, _Ids
+    from legwork.importer import CredDraft, _credential, _Ids
     c = _credential(CredDraft(name="Bachelor of Science, Biology (incomplete, 3 years completed)",
                               institution="Lakeshore University", state="completed",
                               wording="Completed three years; did not complete the degree."), _Ids())
@@ -84,7 +84,7 @@ def test_unfinished_degree_never_overstates_or_reads_as_a_gap():
 
 
 def test_llm_output_is_made_plain():
-    from groundwork.llm import _PLAIN, _require_all
+    from legwork.llm import _PLAIN, _require_all
     assert "real‑time data".translate(_PLAIN) == "real-time data"
     schema = _require_all({"type": "object", "properties": {"a": {"type": "string"},
                            "b": {"type": "object", "properties": {"c": {"type": "string"}}}}})
@@ -92,7 +92,7 @@ def test_llm_output_is_made_plain():
 
 
 def test_lines_from_another_roles_section_are_dropped():
-    from groundwork.importer import RoleDraft, _section_owner
+    from legwork.importer import RoleDraft, _section_owner
     drafts = [RoleDraft(title="Shift Team Lead", employer="Maple Retail", start="2014-06"),
               RoleDraft(title="Work Organizer, Post Sales Support Group", employer="Northwind", start="2016-05"),
               RoleDraft(title="Team Manager", employer="Harbor Support", start="2011-02"),
@@ -107,7 +107,7 @@ def test_lines_from_another_roles_section_are_dropped():
 
 
 def test_lines_are_traced_to_their_section_in_the_source():
-    from groundwork.importer import RoleDraft, _line_owners, _source_owner
+    from legwork.importer import RoleDraft, _line_owners, _source_owner
     drafts = [RoleDraft(title="Shift Team Lead", employer="Maple Retail", start="2014-06"),
               RoleDraft(title="Work Organizer", employer="Northwind", start="2016-05")]
     src = ("| Jun 2014 - Feb 2018 | Shift Team Lead | Maple Retail |\n"
@@ -122,7 +122,7 @@ def test_lines_are_traced_to_their_section_in_the_source():
 
 
 def test_expected_degree_is_in_progress_never_completed():
-    from groundwork.importer import _credential, CredDraft, _Ids
+    from legwork.importer import _credential, CredDraft, _Ids
     c = _credential(CredDraft(name="Bachelor of Science in Nursing (BSN)", institution="Grand Valley State University",
                               year="2026", state="completed",
                               wording="Bachelor of Science in Nursing (BSN), Expected Graduation: April 2026"), _Ids())

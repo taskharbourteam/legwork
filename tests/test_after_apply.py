@@ -5,10 +5,10 @@ import pytest
 from fastapi.testclient import TestClient
 
 from conftest import FakeLLM, POSTING_TEXT, make_evidence, make_posting
-from groundwork import discovery, drafts, employers, prep, setupcheck
-from groundwork.api import create_app
-from groundwork.models import (Application, FoundJob, RequirementMatch, Settings, StatusChange, Verdict)
-from groundwork.store import Store
+from legwork import discovery, drafts, employers, prep, setupcheck
+from legwork.api import create_app
+from legwork.models import (Application, FoundJob, RequirementMatch, Settings, StatusChange, Verdict)
+from legwork.store import Store
 
 TODAY = date(2026, 12, 3)
 
@@ -156,7 +156,7 @@ def test_gap_counts_one_job_with_gaps_in_two_families(store):
     v = Verdict(grade="stretch", label="Stretch", gaps=["Advanced Excel", "Fluent French", "(preferred) Power BI"])
     store.save_found(FoundJob(id="jobbank:7", board="jobbank", title="Analyst", company="Acme", verdict=v,
                               seen=datetime.now().isoformat(timespec="seconds"), state="ready"))
-    from groundwork import gaps
+    from legwork import gaps
     fams = {f["name"]: f for f in gaps.evidence_gaps(store)["families"]}
     assert all(f["must"] <= f["count"] for f in fams.values())
     assert fams["Excel"]["count"] == fams["French / bilingual"]["count"] == fams["Power BI / Tableau"]["count"] == 1

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """
-Local storage for Groundwork.
+Local storage for Legwork.
 """
 
 import json
@@ -16,11 +16,19 @@ from datetime import datetime
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from groundwork.models import Application, EvidenceFile, FoundJob, MailItem, Settings
+from legwork.models import Application, EvidenceFile, FoundJob, MailItem, Settings
 
-DEFAULT_DATA = Path(
-    os.environ.get("GROUNDWORK_DATA", Path.home() / "Groundwork" / "data")
-)
+def _default_data() -> Path:
+    """LEGWORK_DATA if set, else ~/Legwork/data. Earlier test versions kept data in ~/Groundwork/data, and
+    that folder is still used when it exists and the new one does not."""
+    env = os.environ.get("LEGWORK_DATA")
+    if env:
+        return Path(env)
+    new, old = Path.home() / "Legwork" / "data", Path.home() / "Groundwork" / "data"
+    return old if old.exists() and not new.exists() else new
+
+
+DEFAULT_DATA = _default_data()
 
 
 class Store:
@@ -29,7 +37,10 @@ class Store:
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.applications_dir: Path = self.data_dir / "applications"
         self.applications_dir.mkdir(parents=True, exist_ok=True)
-        self.db_path: Path = self.data_dir / "groundwork.db"
+        self.db_path: Path = self.data_dir / "legwork.db"
+        older = self.data_dir / "groundwork.db"  # name used by earlier test versions
+        if older.exists() and not self.db_path.exists():
+            older.rename(self.db_path)
         self._lock = threading.Lock()
         self._ensure_tables()
 
@@ -251,7 +262,7 @@ class Store:
             )
 
     def known_found(self, ids: list[str]) -> set[str]:
-        """Which of these job ids Groundwork has already seen."""
+        """Which of these job ids Legwork has already seen."""
         if not ids:
             return set()
         with self._db_cursor() as cur:

@@ -1,4 +1,4 @@
-# Spec: src/groundwork/api.py — local FastAPI backend (served on 127.0.0.1 only)
+# Spec: src/legwork/api.py — local FastAPI backend (served on 127.0.0.1 only)
 
 ```python
 UI_DIR = Path(__file__).resolve().parents[2] / "ui"
@@ -35,7 +35,7 @@ def create_app(store: Store | None = None, llm_factory: LLMFactory | None = None
   progress=<updates job progress>)`, then save evidence, state "done". On exception state "error" and
   error = str(e). Return {"job": job_id}.
 - `GET /api/jobs/{job_id}` -> the job dict {"state", "progress", "error"}.
-- `GET /api/evidence/export?format=groundwork|jsonresume` -> JSONResponse with header
+- `GET /api/evidence/export?format=legwork|jsonresume` -> JSONResponse with header
   Content-Disposition attachment; filename "evidence.json" or "evidence.jsonresume.json".
 - `GET /api/applications` -> [summary(a) for a in store.list_applications()]
 - `GET /api/stats` -> {"total": n, "by_status": {TrackStatus: count for every TrackStatus value},
@@ -68,4 +68,4 @@ def create_app(store: Store | None = None, llm_factory: LLMFactory | None = None
 
 Imports: fastapi (FastAPI, HTTPException, UploadFile, File, Form), fastapi.responses (FileResponse,
 JSONResponse), fastapi.staticfiles.StaticFiles, pydantic BaseModel for request bodies, and
-`from groundwork import analysis, checks, render` plus llm, models, store, importer.
+`from legwork import analysis, checks, render` plus llm, models, store, importer.

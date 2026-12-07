@@ -1,4 +1,4 @@
-from groundwork.analysis import analyze, evidence_catalog, parse_posting, tailor, write_letter
+from legwork.analysis import analyze, evidence_catalog, parse_posting, tailor, write_letter
 
 from conftest import POSTING_TEXT
 
@@ -37,8 +37,8 @@ def test_analyze_and_tailor_and_letter(ev, fake_llm):
 
 
 def test_confirmed_skill_named_in_a_requirement_counts(ev, fake_llm):
-    from groundwork.analysis import match_requirements
-    from groundwork.models import Posting, Requirement, Skill
+    from legwork.analysis import match_requirements
+    from legwork.models import Posting, Requirement, Skill
     ev.skills.append(Skill(id="skill-excel-test", name="Excel", status="confirmed"))
     ev.skills.append(Skill(id="skill-tableau-test", name="Tableau", status="needs-check"))
     posting = Posting(title="T", company="C", requirements=[
@@ -51,7 +51,7 @@ def test_confirmed_skill_named_in_a_requirement_counts(ev, fake_llm):
 
 
 def test_letter_claims_are_fact_checked_and_redrafted(ev, fake_llm):
-    from groundwork.analysis import analyze, tailor, write_letter
+    from legwork.analysis import analyze, tailor, write_letter
     from conftest import POSTING_TEXT
     posting, matches, verdict = analyze(POSTING_TEXT, ev, fake_llm)
     plan, _ = tailor(posting, verdict, matches, ev, fake_llm)
@@ -68,13 +68,13 @@ def test_letter_claims_are_fact_checked_and_redrafted(ev, fake_llm):
 
 
 def test_headline_only_uses_titles_held(ev):
-    from groundwork.analysis import _truthful_headline
+    from legwork.analysis import _truthful_headline
     assert _truthful_headline("Operations Manager and Team Lead", ev) == "Operations Manager and Team Lead"
     assert _truthful_headline("Director of Customer Experience", ev) == "Operations Manager"
 
 
 def test_letter_lines_stay_with_their_employer():
-    from groundwork.analysis import wrong_employers
+    from legwork.analysis import wrong_employers
     evidence = [("Managed complex patient needs in both individual and group settings", "Pine Rest Christian Mental Health Services"),
                 ("Provided direct patient care, maintaining a 1:4 nurse-to-patient ratio in a high-acuity setting",
                  "Corewell Health – Butterworth Hospital"),
@@ -91,7 +91,7 @@ def test_letter_lines_stay_with_their_employer():
 
 
 def test_employer_named_once_per_paragraph():
-    from groundwork.analysis import _name_employers_once
+    from legwork.analysis import _name_employers_once
     t = ("At Corewell Health, I precepted new nurses. At Corewell Health, I used Epic. At Corewell Health, I led falls work.\n\n"
          "At Pine Rest, I managed complex patient needs.")
     assert _name_employers_once(t, set()) == ("At Corewell Health, I precepted new nurses. I also used Epic. I led falls work.\n\n"
@@ -99,7 +99,7 @@ def test_employer_named_once_per_paragraph():
 
 
 def test_summary_sentence_the_checker_rejects_is_dropped(ev):
-    from groundwork.analysis import _check_summary
+    from legwork.analysis import _check_summary
 
     class Checker:
         def chat_json(self, name, v, schema, **kw):
@@ -109,7 +109,7 @@ def test_summary_sentence_the_checker_rejects_is_dropped(ev):
 
 
 def test_letter_gets_a_closing_line(ev, fake_llm):
-    from groundwork.analysis import analyze, tailor, write_letter
+    from legwork.analysis import analyze, tailor, write_letter
     from conftest import POSTING_TEXT
     posting, matches, verdict = analyze(POSTING_TEXT, ev, fake_llm)
     plan, _ = tailor(posting, verdict, matches, ev, fake_llm)
@@ -119,7 +119,7 @@ def test_letter_gets_a_closing_line(ev, fake_llm):
 
 
 def test_years_in_one_field_count_only_that_fields_roles(ev):
-    from groundwork.analysis import _field_years_overstated, _career_facts
+    from legwork.analysis import _field_years_overstated, _career_facts
     # Fixture: Operations Manager 2019-now at Northwind, Team Lead 2014-2019 at Bluebay, agent 2005-2008.
     assert _field_years_overstated("Leader with 20 years of experience in operations management.", ev)
     assert not _field_years_overstated("Leader with 5 years of experience in operations management.", ev)
@@ -128,8 +128,8 @@ def test_years_in_one_field_count_only_that_fields_roles(ev):
 
 
 def test_left_out_skill_is_judged_against_evidence(ev):
-    from groundwork.analysis import judge_left_out_skills
-    from groundwork.models import TailorPlan
+    from legwork.analysis import judge_left_out_skills
+    from legwork.models import TailorPlan
 
     class Judge:
         def chat_json(self, name, v, schema, **kw):

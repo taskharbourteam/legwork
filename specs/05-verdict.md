@@ -1,4 +1,4 @@
-# Spec: src/groundwork/verdict.py — lane check and fit verdict (pure code, no model calls)
+# Spec: src/legwork/verdict.py — lane check and fit verdict (pure code, no model calls)
 
 ```python
 def years_for_roles(ev: EvidenceFile, role_ids: set[str] | None = None, today: date | None = None) -> float
@@ -50,4 +50,4 @@ def grade(posting: Posting, matches: list[RequirementMatch], ev: EvidenceFile, t
 9. years_total = years_for_roles(ev). in_lane/lane from check_lane.
 Return (verdict, cleaned_matches).
 
-Imports: `from groundwork.models import ...` and `from groundwork.verify import has_term`.
+Imports: `from legwork.models import ...` and `from legwork.verify import has_term`.

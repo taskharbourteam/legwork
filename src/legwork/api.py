@@ -14,9 +14,9 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from groundwork import (analysis, checks, discovery, drafts, filtercheck, gaps, importer, inbox, insights, mail, prep,
+from legwork import (analysis, checks, discovery, drafts, filtercheck, gaps, importer, inbox, insights, mail, prep,
                         render, setupcheck)
-from groundwork.models import (
+from legwork.models import (
     Application,
     EvidenceFile,
     Settings,
@@ -27,9 +27,9 @@ from groundwork.models import (
     StatusChange,
     Board,
 )
-from groundwork.store import Store
-from groundwork.llm import LLM
-from groundwork.vault import Vault
+from legwork.store import Store
+from legwork.llm import LLM
+from legwork.vault import Vault
 
 logger = logging.getLogger(__name__)
 
@@ -75,7 +75,7 @@ class MailActionBody(BaseModel):
 
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "[::1]", "::1", "testserver"}
 EXTENSION_ORIGINS = {f"chrome-extension://{x.strip()}"
-                     for x in [discovery.EXTENSION_ID] + os.environ.get("GROUNDWORK_EXTENSION_IDS", "").split(",")
+                     for x in [discovery.EXTENSION_ID] + os.environ.get("LEGWORK_EXTENSION_IDS", "").split(",")
                      if x.strip()}
 
 
@@ -172,28 +172,28 @@ def create_app(store: Store | None = None, llm_factory: LLMFactory | None = None
 
         llm_factory = default_factory
 
-    api = FastAPI(title="Groundwork")
+    api = FastAPI(title="Legwork")
 
-    # Work that was running when Groundwork last stopped can't resume: say so instead of spinning forever.
+    # Work that was running when Legwork last stopped can't resume: say so instead of spinning forever.
     try:
         for stale in store.list_applications():
             if stale.pipeline in ("idle", "analyzing", "drafting"):
                 stale.pipeline = "error"
                 stale.stage = ""
-                stale.error = "Groundwork was closed while this was running. Press Try again."
+                stale.error = "Legwork was closed while this was running. Press Try again."
                 store.save_application(stale)
     except Exception as e:   # never block startup on this
         logger.warning("Could not tidy unfinished applications: %s", e)
 
     @api.middleware("http")
     async def local_only(request: Request, call_next):
-        # Groundwork holds a Gmail app password and your evidence, so only this computer's own pages may use it.
+        # Legwork holds a Gmail app password and your evidence, so only this computer's own pages may use it.
         # The Host check stops DNS-rebinding pages; the Origin check stops other sites posting forms to it.
         if _host_only(request.headers.get("host", "")) not in LOCAL_HOSTS:
-            return JSONResponse({"detail": "Groundwork only answers on this computer."}, status_code=403)
+            return JSONResponse({"detail": "Legwork only answers on this computer."}, status_code=403)
         origin = request.headers.get("origin")
         if origin in EXTENSION_ORIGINS and request.url.path.startswith("/api/ext/"):
-            return await call_next(request)     # the Groundwork Chrome extension, feeding in jobs it found
+            return await call_next(request)     # the Legwork Chrome extension, feeding in jobs it found
         if request.method not in ("GET", "HEAD", "OPTIONS") and origin and origin != "null":
             o_host = _host_only(origin.split("://", 1)[-1])
             if o_host not in LOCAL_HOSTS:
@@ -363,7 +363,7 @@ def create_app(store: Store | None = None, llm_factory: LLMFactory | None = None
         return job
 
     @api.get("/api/evidence/export")
-    def export_evidence(format: str = "groundwork"):
+    def export_evidence(format: str = "legwork"):
         ev = store.load_evidence()
         if format == "jsonresume":
             data = ev.to_json_resume()
@@ -638,7 +638,7 @@ def create_app(store: Store | None = None, llm_factory: LLMFactory | None = None
 
     @api.post("/api/mail/{mail_id}/link")
     def link_mail(mail_id: str, body: MailActionBody):
-        """Say which application an unmatched email is about. Groundwork then works out what it suggests."""
+        """Say which application an unmatched email is about. Legwork then works out what it suggests."""
         item = store.get_mail(mail_id)
         if not item:
             raise HTTPException(status_code=404, detail="Not found")
@@ -822,7 +822,7 @@ def create_app(store: Store | None = None, llm_factory: LLMFactory | None = None
             return store.get_application(job.app_id)
         text = job.text if len(job.text or "") >= discovery.MIN_TEXT else ""
         if not text:
-            raise HTTPException(status_code=400, detail="Groundwork only has a short summary of this job. Open the "
+            raise HTTPException(status_code=400, detail="Legwork only has a short summary of this job. Open the "
                                                         "posting, copy all of it, and paste it into a new application.")
         if job.verdict and job.posting:
             return drafts.start_from_found(store, job)
@@ -883,7 +883,7 @@ def create_app(store: Store | None = None, llm_factory: LLMFactory | None = None
         if not app:
             raise HTTPException(status_code=404, detail="Not found")
         if not app.posting:
-            raise HTTPException(status_code=400, detail="Groundwork hasn't read this posting yet.")
+            raise HTTPException(status_code=400, detail="Legwork hasn't read this posting yet.")
         if app.prep_state == "working":
             return app
         ev = store.load_evidence()
@@ -922,7 +922,7 @@ def create_app(store: Store | None = None, llm_factory: LLMFactory | None = None
     def get_setup():
         return setupcheck.check(store.get_settings())
 
-    # What the Groundwork Chrome extension calls. It only ever sends jobs in; nothing here reaches your evidence.
+    # What the Legwork Chrome extension calls. It only ever sends jobs in; nothing here reaches your evidence.
 
     def extension_latest() -> str:
         try:
@@ -943,7 +943,7 @@ def create_app(store: Store | None = None, llm_factory: LLMFactory | None = None
                 d.running_since = ""
                 if cutoffs > 2:
                     d.last_run = discovery.now_iso()
-                    status = "Stopped part-way through. Groundwork will look again at the next time."
+                    status = "Stopped part-way through. Legwork will look again at the next time."
                 else:
                     status = "Stopped part-way through. Trying again."
                 d.last_summary = {**(d.last_summary or {}), "status": status, "cutoffs": cutoffs}

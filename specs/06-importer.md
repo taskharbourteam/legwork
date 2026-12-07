@@ -1,4 +1,4 @@
-# Spec: src/groundwork/importer.py — build a draft evidence file from what the user already has
+# Spec: src/legwork/importer.py — build a draft evidence file from what the user already has
 
 ```python
 def extract_text(filename: str, data: bytes) -> str
@@ -58,4 +58,4 @@ def import_evidence(text: str, llm: LLM, existing: EvidenceFile | None = None,
    skills, never_claim are unioned by lowercase name/title.
 6. progress("Done") and return the result.
 
-Imports: `from groundwork.llm import LLM, LLMError`, models, `from groundwork.verify import numbers_in`.
+Imports: `from legwork.llm import LLM, LLMError`, models, `from legwork.verify import numbers_in`.

@@ -5,10 +5,10 @@ from datetime import datetime, timedelta
 import pytest
 from fastapi.testclient import TestClient
 
-from groundwork import discovery
-from groundwork.api import create_app
-from groundwork.models import DiscoverySettings, FoundJob, SavedSearch
-from groundwork.store import Store
+from legwork import discovery
+from legwork.api import create_app
+from legwork.models import DiscoverySettings, FoundJob, SavedSearch
+from legwork.store import Store
 
 from conftest import POSTING_TEXT, FakeLLM, make_evidence
 
@@ -264,7 +264,7 @@ def test_api_flow(tmp_path):
     assert jobs["linkedin:111"]["state"] == "ready" and jobs["linkedin:111"]["grade"]
     assert jobs["linkedin:222"]["state"] == "unchecked"
 
-    # Asking to check a job Groundwork never opened puts it on the extension's fetch list.
+    # Asking to check a job Legwork never opened puts it on the extension's fetch list.
     client.post("/api/found/linkedin:222/check")
     assert client.get("/api/ext/config").json()["fetch"][0]["id"] == "linkedin:222"
     client.post("/api/ext/posting", headers=EXT, json={"id": "linkedin:222", "text": LONG_TEXT})

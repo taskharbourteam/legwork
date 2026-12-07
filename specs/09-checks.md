@@ -1,4 +1,4 @@
-# Spec: src/groundwork/checks.py — pre-send checks, run on the real PDF the way a parser reads it
+# Spec: src/legwork/checks.py — pre-send checks, run on the real PDF the way a parser reads it
 
 ```python
 def pdf_text(path: Path) -> str          # pypdf: join page.extract_text() with "\n"

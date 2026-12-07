@@ -1,6 +1,6 @@
 """Finding new jobs on the boards a person already uses.
 
-The Groundwork Chrome extension does the browsing, in the person's own Chrome and at a person's pace. This module
+The Legwork Chrome extension does the browsing, in the person's own Chrome and at a person's pace. This module
 does the deciding. It keeps the saved searches and the schedule, and remembers every job it has seen, so no posting
 is opened twice. It sets aside stale, duplicate, out-of-area and below-floor jobs with plain rules, then fit-checks
 the rest on the local model.
@@ -21,10 +21,10 @@ from datetime import date, datetime, timedelta
 from typing import Callable, Iterable, Iterator
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
-from groundwork import analysis, employers, titles
-from groundwork.models import Application, DiscoverySettings, EvidenceFile, FoundJob, SavedSearch, Settings
-from groundwork.store import Store
-from groundwork.verify import has_term
+from legwork import analysis, employers, titles
+from legwork.models import Application, DiscoverySettings, EvidenceFile, FoundJob, SavedSearch, Settings
+from legwork.store import Store
+from legwork.verify import has_term
 
 logger = logging.getLogger(__name__)
 
@@ -106,7 +106,7 @@ def normalize_search(url: str) -> tuple[str, str]:
         return emp[0], emp[1]
     board = board_for(url)
     if not board:
-        raise ValueError("Groundwork can read searches on Job Bank, CareerBeacon, CareerHound and LinkedIn, and "
+        raise ValueError("Legwork can read searches on Job Bank, CareerBeacon, CareerHound and LinkedIn, and "
                          "employers' careers pages on Greenhouse, Lever, Ashby, SmartRecruiters and Workday. "
                          "Paste the address of a search results page or careers page from one of those.")
     u = urlparse(url)

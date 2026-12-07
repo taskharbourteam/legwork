@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Entry point for the Groundwork application."""
+"""Entry point for the Legwork application."""
 
 import argparse
 import logging
@@ -32,18 +32,18 @@ def _is_server_running(host: str, port: int, timeout: float = 1.0) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the Groundwork app.")
+    parser = argparse.ArgumentParser(description="Run the Legwork app.")
     parser.add_argument("--port", type=int, default=8787, help="Port to listen on (default 8787)")
     parser.add_argument("--no-browser", action="store_true", help="Do not open the browser")
     parser.add_argument(
         "--data",
         type=Path,
-        help="Path to the data directory (sets GROUNDWORK_DATA)",
+        help="Path to the data directory (sets LEGWORK_DATA)",
     )
     args = parser.parse_args()
 
     if args.data:
-        os.environ["GROUNDWORK_DATA"] = str(args.data)
+        os.environ["LEGWORK_DATA"] = str(args.data)
 
     # Check if a server is already running
     host = "127.0.0.1"
@@ -51,12 +51,12 @@ def main() -> None:
         if not args.no_browser:
             webbrowser.open(f"http://{host}:{args.port}/")
         logging.info(
-            f"Groundwork is already running at http://{host}:{args.port}/"
+            f"Legwork is already running at http://{host}:{args.port}/"
         )
         sys.exit(0)
 
     # Import after environment is configured
-    from groundwork.api import create_app  # type: ignore
+    from legwork.api import create_app  # type: ignore
 
     app = create_app(background=True)   # background: the scheduled Gmail check
 

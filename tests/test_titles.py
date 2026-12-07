@@ -1,4 +1,4 @@
-from groundwork.titles import norm_title as n, same_job as s
+from legwork.titles import norm_title as n, same_job as s
 def test_titles():
     assert n("Store Manager - Full Time") == "store manager"
     assert n("Store Manager (Moncton, NB)") == "store manager"

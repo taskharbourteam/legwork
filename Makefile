@@ -1,9 +1,9 @@
 # Run these from the folder that contains this Makefile. Needs uv: https://docs.astral.sh/uv/
 UV ?= uv
-DATA ?= $(if $(GROUNDWORK_DATA),$(GROUNDWORK_DATA),$(HOME)/Groundwork/data)
+DATA ?= $(if $(LEGWORK_DATA),$(LEGWORK_DATA),$(HOME)/Legwork/data)
 .PHONY: run check test lint backup
 run:
-	$(UV) run python -m groundwork
+	$(UV) run python -m legwork
 test:
 	$(UV) run pytest -q
 lint:

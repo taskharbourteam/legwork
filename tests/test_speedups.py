@@ -4,9 +4,9 @@ import os
 
 import pytest
 
-from groundwork import discovery
-from groundwork.analysis import select_evidence
-from groundwork.discovery import language_required
+from legwork import discovery
+from legwork.analysis import select_evidence
+from legwork.discovery import language_required
 
 from conftest import make_evidence, make_posting
 

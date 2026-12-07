@@ -30,16 +30,16 @@ function todo(f) {
     return h('div', {}, 'You have this but haven’t confirmed it: ', h('em', {}, f.evidence.join('; ')), ' ',
       h('a', {class: 'btn btn-ghost btn-sm', href: '#/evidence'}, 'Confirm it'));
   }
-  if (f.status === 'confirmed') return h('div', {}, 'Already in your evidence. Groundwork will match it better as wording improves.');
-  return h('div', {class: 'hint'}, 'You’ve said you don’t have this. Groundwork never claims it.');
+  if (f.status === 'confirmed') return h('div', {}, 'Already in your evidence. Legwork will match it better as wording improves.');
+  return h('div', {class: 'hint'}, 'You’ve said you don’t have this. Legwork never claims it.');
 }
 
 function gapsCard(g) {
   const head = [h('h2', {class: 'card-title'}, 'What employers keep asking for'),
-    h('p', {class: 'card-sub'}, `From the ${g.jobs_looked_at} jobs Groundwork has checked. This is for you only: applications never mention what you don’t have.`)];
+    h('p', {class: 'card-sub'}, `From the ${g.jobs_looked_at} jobs Legwork has checked. This is for you only: applications never mention what you don’t have.`)];
   if (!g.families.length) {
     return h('div', {class: 'card'}, ...head,
-      emptyState('Nothing stands out yet', 'Once Groundwork has fit-checked more jobs, requirements that keep coming up show here.'));
+      emptyState('Nothing stands out yet', 'Once Legwork has fit-checked more jobs, requirements that keep coming up show here.'));
   }
   const rows = g.families.map(f => h('tr', {},
     h('td', {}, h('strong', {}, f.name),
@@ -145,7 +145,7 @@ function filterCard(sample, report) {
     : [h('p', {class: 'hint'}, 'No unrated jobs from the last two weeks. Come back after the next look.')]));
   return h('div', {class: 'card'},
     h('h2', {class: 'card-title'}, 'Is the job filter right?'),
-    h('p', {class: 'card-sub'}, 'Say whether you’d apply to each of these. Groundwork compares your answers with what the filter decided, so you can see what it misses and what slips through.'),
+    h('p', {class: 'card-sub'}, 'Say whether you’d apply to each of these. Legwork compares your answers with what the filter decided, so you can see what it misses and what slips through.'),
     reportBox, list);
 }
 
@@ -159,7 +159,7 @@ function wordsCard(suggestions, reasons) {
       await busy(add, async () => {
         try {
           await api.post('/preferences/off-field', {term: s.word});
-          toast('Groundwork will set these aside from now on.');
+          toast('Legwork will set these aside from now on.');
           done = true;
         } catch (e) { toast(e.message, 'bad'); }
       });

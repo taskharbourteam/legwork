@@ -2,7 +2,7 @@
 
 This module lets a person watch employers' own careers sites (not just job boards).
 Postings on the five big applicant-tracking systems have public JSON feeds that the
-Groundwork Chrome extension reads; this module recognises a careers-page URL and
+Legwork Chrome extension reads; this module recognises a careers-page URL and
 works out the feed.
 """
 

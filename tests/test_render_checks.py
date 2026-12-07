@@ -1,8 +1,8 @@
 from pypdf import PdfReader
 
-from groundwork.checks import pdf_text, presend_checks
-from groundwork.models import Application, BulletChoice, RolePlan, TailorPlan, Verdict
-from groundwork.render import build_resume_doc, render_all, safe_filename
+from legwork.checks import pdf_text, presend_checks
+from legwork.models import Application, BulletChoice, RolePlan, TailorPlan, Verdict
+from legwork.render import build_resume_doc, render_all, safe_filename
 
 from conftest import make_posting
 
@@ -57,7 +57,7 @@ def test_render_and_checks(ev, tmp_path):
 
 
 def test_unfinished_credentials_never_read_as_finished(ev):
-    from groundwork.models import Credential
+    from legwork.models import Credential
     ev.credentials = [Credential(id="c1", name="BSN", institution="GVSU", year="2026", state="in-progress",
                                  wording="Bachelor of Science in Nursing", status="confirmed"),
                       Credential(id="c2", name="B.Sc., Biology", year="2015", state="coursework",
@@ -67,8 +67,8 @@ def test_unfinished_credentials_never_read_as_finished(ev):
 
 
 def test_volunteer_work_after_paid_work_and_credentials_heading(ev):
-    from groundwork.models import Role
-    from groundwork.render import _education_heading
+    from legwork.models import Role
+    from legwork.render import _education_heading
     ev.roles.append(Role(id="role-vol", employer="Red Cross", title="Volunteer Health Educator", start="2023-01",
                          end="", status="confirmed"))
     plan = _plan()

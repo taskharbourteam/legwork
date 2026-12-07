@@ -274,7 +274,7 @@ wheels = [
 ]
 
 [[package]]
-name = "groundwork"
+name = "legwork"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

@@ -1,7 +1,7 @@
 import re
 from typing import List, Tuple, Set, Optional
 
-from groundwork.models import EvidenceFile, TailorPlan, RolePlan, BulletChoice
+from legwork.models import EvidenceFile, TailorPlan, RolePlan, BulletChoice
 
 BANNED_PHRASES: list[str] = [
     "spearheaded", "spearheading", "leveraged", "leveraging", "orchestrated", "passionate",

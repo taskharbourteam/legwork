@@ -1,4 +1,4 @@
-# Spec: src/groundwork/render.py — ATS-safe resume and letter files (DOCX + PDF)
+# Spec: src/legwork/render.py — ATS-safe resume and letter files (DOCX + PDF)
 
 Fonts: `FONT_DIR = Path(__file__).resolve().parents[2] / "assets" / "fonts"` containing
 LiberationSans-Regular.ttf, LiberationSans-Bold.ttf, LiberationSans-Italic.ttf,

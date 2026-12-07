@@ -1,4 +1,4 @@
-# Spec: the Groundwork UI — files, helpers and views
+# Spec: the Legwork UI — files, helpers and views
 
 ## Files
 - ui/index.html — shell: <aside class="sidebar"> (brand, nav, status line) and <main id="view"><div class="page"></div></main>,
@@ -28,7 +28,7 @@
   "#/tracker", "#/settings". Each view module exports `async function render(page, params)` that fills
   `page` (the .page div, cleared before each render) and may return a cleanup function (for timers).
   Sets `.active` on the matching nav item ("app" routes highlight "tracker"), sets document.title
-  "<View> · Groundwork", scrolls to top, and refreshes the sidebar Ollama status from GET /api/health
+  "<View> · Legwork", scrolls to top, and refreshes the sidebar Ollama status from GET /api/health
   every 30 s ("Local AI ready" with .dot.ok, or "Ollama isn't running" with .dot.bad).
 - ui/js/views/home.js, evidence.js, apply.js (exports renderNew and renderApp), tracker.js, settings.js.
 
@@ -49,9 +49,9 @@ Recent applications card: up to 5 rows (title, company, grade pill, status pill,
 -> #/app/<id>; emptyState when none.
 
 ### Evidence (#/evidence)
-H1 "Your evidence", subtitle "Groundwork only writes what you confirm here. Confirm a line when you
+H1 "Your evidence", subtitle "Legwork only writes what you confirm here. Confirm a line when you
 could back it up in an interview." Actions row on the right of the header: "Import a file" (.btn-secondary,
-opens the import card), "Export" (.btn-ghost, links to /api/evidence/export?format=groundwork with download).
+opens the import card), "Export" (.btn-ghost, links to /api/evidence/export?format=legwork with download).
 Progress card: `${confirmed} of ${total} confirmed`, .progress, and pills "N confirmed", "N need a check", "N retired".
 Import card (shown when there are no roles, or after clicking Import): drop zone (dashed 2px --line-strong,
 radius --r-lg, 32px padding, upload icon, "Drop your resume, LinkedIn PDF or career notes here",
@@ -74,7 +74,7 @@ text (poll GET /api/jobs/<id> every 1.5 s); on done toast "Imported. Now check e
 - Education & awards: same row pattern for credentials (show wording or name) and awards.
 - Skills: .chips; each chip shows the name and a status icon; clicking toggles confirmed/needs-check;
   input + "Add" to add a confirmed skill.
-- Never claim: .chips with remove buttons, input + "Add". Explainer: "Groundwork will never put these on a
+- Never claim: .chips with remove buttons, input + "Add". Explainer: "Legwork will never put these on a
   document, even when a posting asks for them."
 - Preferences: target lanes (each: name input + keywords input comma separated + remove), "Add a lane";
   dealbreakers chips; region select (Canada / United States); max pages select (1 page / 2 pages);
@@ -114,7 +114,7 @@ subtitle with company · location · remote · pay range (non-empty parts); on t
   requirement text, `.tag` "Must-have"/"Nice-to-have", note; clicking toggles `.open` and shows the matched
   evidence lines (look the ids up in the evidence from GET /api/evidence).
 - analyzed: card "Write your drafts": label "In your own words, why this job? (optional)" textarea (3 rows,
-  placeholder "Two or three rough sentences. Groundwork keeps your reasons and your wording.") and
+  placeholder "Two or three rough sentences. Legwork keeps your reasons and your wording.") and
   `.btn-primary.btn-lg` "Write my resume and cover letter" -> POST draft, then poll.
 - drafting: loader-card with the stage.
 - ready: `.callout` (sun) "What this manager likely needs: <plan.hiring_problem>".
@@ -129,7 +129,7 @@ subtitle with company · location · remote · pay range (non-empty parts); on t
   Card "Files": download buttons (anchors with download attribute, `.btn-secondary` with download icon)
   "Resume (PDF)", "Resume (Word)", "Cover letter (PDF)", "Cover letter (Word)" -> /api/applications/<id>/files/<kind>.
   Then a row: status select (all TRACK_STATUSES) bound to PATCH, and `.btn-primary` "I've applied" (PATCH
-  status applied; hidden when status is already applied or later). Copy: "Groundwork never submits for you.
+  status applied; hidden when status is already applied or later). Copy: "Legwork never submits for you.
   Review, then press Submit on the employer's site yourself."
 
 ### Tracker (#/tracker)
@@ -145,6 +145,6 @@ emptyState when none: "No applications yet", "Your first one is a paste away.", 
 H1 "Settings". Card "Local AI": status (dot + "Ollama is running" / "Ollama isn't running. Open the Ollama
 app, then refresh."), Ollama address input, selects "Model for reading postings" and "Model for writing"
 filled with the installed model names, Save (PUT /api/settings). Card "Your data": folder path (monospace),
-buttons "Export evidence (Groundwork)" and "Export as JSON Resume" (download links), and a privacy list:
-"Everything stays on this Mac.", "Groundwork talks only to Ollama on this computer.", "Nothing is ever sent or
+buttons "Export evidence (Legwork)" and "Export as JSON Resume" (download links), and a privacy list:
+"Everything stays on this Mac.", "Legwork talks only to Ollama on this computer.", "Nothing is ever sent or
 submitted for you."

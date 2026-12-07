@@ -1,5 +1,5 @@
-// Groundwork job finder: looks through the person's saved job searches in their own Chrome, at a person's pace,
-// and hands new postings to Groundwork running on this computer. Groundwork decides what to open; this only browses.
+// Legwork job finder: looks through the person's saved job searches in their own Chrome, at a person's pace,
+// and hands new postings to Legwork running on this computer. Legwork decides what to open; this only browses.
 
 importScripts('readers.js', 'employers.js');
 
@@ -12,7 +12,7 @@ const RELOAD_GAP = 3 * 60000;
 
 let running = false;
 
-// ---- talking to Groundwork -------------------------------------------------------------------------------
+// ---- talking to Legwork -------------------------------------------------------------------------------
 
 async function call(method, path, body) {
   const res = await fetch(SERVER + path, {
@@ -22,11 +22,11 @@ async function call(method, path, body) {
     signal: AbortSignal.timeout(20000),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.detail || `Groundwork answered ${res.status}`);
+  if (!res.ok) throw new Error(data.detail || `Legwork answered ${res.status}`);
   return data;
 }
 
-// A short activity log sent to Groundwork, so a problem can be traced without opening Chrome's tools.
+// A short activity log sent to Legwork, so a problem can be traced without opening Chrome's tools.
 const logQueue = [];
 let logSending = false;
 function log(msg) {
@@ -38,7 +38,7 @@ async function sendLog() {
   logSending = true;
   try {
     await call('POST', '/api/ext/log', {lines: logQueue.splice(0, 50)});
-  } catch (e) { /* Groundwork isn't running; the lines are dropped */ }
+  } catch (e) { /* Legwork isn't running; the lines are dropped */ }
   logSending = false;
   if (logQueue.length) setTimeout(sendLog, 1000);
 }
@@ -75,7 +75,7 @@ function stayAwake(on) {
 async function closeLeftovers() {
   // Work tabs left behind when Chrome stopped an earlier look part-way (the extension reloaded, say).
   try {
-    for (const g of await chrome.tabGroups.query({title: 'Groundwork'})) {
+    for (const g of await chrome.tabGroups.query({title: 'Legwork'})) {
       const ids = (await chrome.tabs.query({groupId: g.id})).map(t => t.id);
       if (ids.length) await chrome.tabs.remove(ids);
     }
@@ -83,7 +83,7 @@ async function closeLeftovers() {
 }
 
 async function workTabs() {
-  // Two background tabs, grouped under "Groundwork", so it is clear what they are.
+  // Two background tabs, grouped under "Legwork", so it is clear what they are.
   await closeLeftovers();
   const win = await chrome.windows.getLastFocused({windowTypes: ['normal']}).catch(() => null);
   const opts = {active: false, url: 'about:blank'};
@@ -96,7 +96,7 @@ async function workTabs() {
   try {
     const group = await chrome.tabs.group({tabIds: [list.id, post.id], createProperties: win ? {windowId: win.id} : {}});
     // Left open: Chrome freezes tabs in a collapsed group, and a frozen page can't be read.
-    await chrome.tabGroups.update(group, {title: 'Groundwork', color: 'orange', collapsed: false});
+    await chrome.tabGroups.update(group, {title: 'Legwork', color: 'orange', collapsed: false});
   } catch (e) { /* grouping is a nicety */ }
   return {list: list.id, post: post.id};
 }
@@ -232,7 +232,7 @@ async function readPosting(tabs, reader, job) {
   if (!job.url) return {error: 'No link to the posting'};
   let allowed = false;
   try { allowed = await chrome.permissions.contains({origins: [new URL(job.url).origin + '/*']}); } catch (e) { /* bad link */ }
-  if (!allowed) return {error: 'The posting is on the employer’s own site, which Groundwork doesn’t open; it used the summary instead'};
+  if (!allowed) return {error: 'The posting is on the employer’s own site, which Legwork doesn’t open; it used the summary instead'};
   await go(tabs.post, job.url);
   if (reader.idInUrl) {
     const tab = await chrome.tabs.get(tabs.post);
@@ -278,10 +278,10 @@ async function lookThroughSearch(tabs, search, cfg, summary) {
       opened++;
       if (data && data.stop) throw new Error(data.error);
       failedInARow = data && data.error ? failedInARow + 1 : 0;
-      if (failedInARow >= 4) throw new Error('four postings in a row wouldn’t open, so Groundwork stopped here for now');
+      if (failedInARow >= 4) throw new Error('four postings in a row wouldn’t open, so Legwork stopped here for now');
     }
     if (Date.now() > deadline) {
-      summary.errors.push(`${label}: the site was slow, so Groundwork stopped after ${opened} job${opened === 1 ? '' : 's'}`);
+      summary.errors.push(`${label}: the site was slow, so Legwork stopped after ${opened} job${opened === 1 ? '' : 's'}`);
       break;
     }
     if (!res.next || page === cfg.max_pages || opened >= cfg.max_open) break;
@@ -361,7 +361,7 @@ async function lookThroughEmployer(search, cfg, summary) {
 }
 
 async function readRequested(tabs, items) {
-  // Jobs the person asked Groundwork to check, whose postings haven't been read yet.
+  // Jobs the person asked Legwork to check, whose postings haven't been read yet.
   for (const item of items) {
     const reader = READERS[item.board];
     if (!reader || !item.url) continue;
@@ -421,7 +421,7 @@ async function look(cfg, {scheduled}) {
 }
 
 async function maybeReload(cfg) {
-  // When Groundwork has a newer copy of this extension on disk, reload to pick it up (between runs only).
+  // When Legwork has a newer copy of this extension on disk, reload to pick it up (between runs only).
   if (!cfg.latest || cfg.latest === VERSION || running) return false;
   const {reloadedAt = 0} = await chrome.storage.local.get('reloadedAt');
   if (Date.now() - reloadedAt < RELOAD_GAP) return false;
@@ -440,7 +440,7 @@ async function tick() {
   } catch (e) {
     await chrome.action.setBadgeText({text: 'off'});
     await chrome.action.setBadgeBackgroundColor({color: '#9aa0a6'});
-    await say('Groundwork isn’t running on this computer', {connected: false});
+    await say('Legwork isn’t running on this computer', {connected: false});
     return;
   }
   await chrome.action.setBadgeText({text: ''});
@@ -480,11 +480,11 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       try {
         const cfg = await call('GET', `/api/ext/config?v=${VERSION}`);
         if (running) { reply({ok: true}); return; }
-        if (!cfg.searches.length) { reply({ok: false, error: 'Add a job board search in Groundwork first.'}); return; }
+        if (!cfg.searches.length) { reply({ok: false, error: 'Add a job board search in Legwork first.'}); return; }
         reply({ok: true});
         await look(cfg, {scheduled: true});
       } catch (e) {
-        reply({ok: false, error: 'Groundwork isn’t running on this computer.'});
+        reply({ok: false, error: 'Legwork isn’t running on this computer.'});
       }
     })();
     return true;

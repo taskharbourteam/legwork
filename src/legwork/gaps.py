@@ -8,8 +8,8 @@ import logging
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-from groundwork.models import EvidenceFile
-from groundwork.store import Store
+from legwork.models import EvidenceFile
+from legwork.store import Store
 
 logger = logging.getLogger(__name__)
 

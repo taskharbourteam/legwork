@@ -1,7 +1,7 @@
-# Spec: src/groundwork/analysis.py — posting parse, evidence matching, tailoring and the letter
+# Spec: src/legwork/analysis.py — posting parse, evidence matching, tailoring and the letter
 
-All model calls go through the `llm: LLM` parameter (from groundwork.llm). Prompt names refer to
-files in prompts/. Imports from groundwork.models, groundwork.verify, groundwork.verdict.
+All model calls go through the `llm: LLM` parameter (from legwork.llm). Prompt names refer to
+files in prompts/. Imports from legwork.models, legwork.verify, legwork.verdict.
 
 ## Draft schemas (module level, used as schema= in chat_json)
 - `RequirementDraft`: text: str; kind: Literal["basic","preferred"] = "basic"; category: same Literal

@@ -4,7 +4,7 @@ from datetime import date
 
 import pytest
 
-from groundwork.models import (Award, Bullet, Contact, Credential, EvidenceFile, Lane, Posting,
+from legwork.models import (Award, Bullet, Contact, Credential, EvidenceFile, Lane, Posting,
                                Preferences, Requirement, Role, Skill)
 
 TODAY = date(2026, 12, 3)
@@ -98,7 +98,7 @@ def make_posting() -> Posting:
 
 
 class FakeLLM:
-    """Stands in for groundwork.llm.LLM. Answers by prompt name with deterministic data."""
+    """Stands in for legwork.llm.LLM. Answers by prompt name with deterministic data."""
 
     def __init__(self):
         self.calls: list[tuple[str, dict]] = []

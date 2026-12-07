@@ -1,4 +1,4 @@
-# Spec: src/groundwork/llm.py — the only door to the local model
+# Spec: src/legwork/llm.py — the only door to the local model
 
 Uses `httpx` (sync client) to talk to Ollama's `/api/chat` and `/api/tags`.
 

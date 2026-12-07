@@ -19,4 +19,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Installer syntax check
-        run: bash -n "Install Groundwork.command"
+        run: bash -n "Install Legwork.command"

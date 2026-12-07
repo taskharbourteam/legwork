@@ -2,7 +2,7 @@ import re
 from datetime import date
 from typing import List, Dict, Set
 
-from groundwork.models import (
+from legwork.models import (
     EvidenceFile,
     Posting,
     Preferences,
@@ -14,8 +14,8 @@ from groundwork.models import (
     Credential,
     Award,
 )
-from groundwork.verify import has_term, mentions
-from groundwork.models import parse_ym
+from legwork.verify import has_term, mentions
+from legwork.models import parse_ym
 
 
 def _role_of(ev: EvidenceFile, bullet_id: str) -> Role | None:

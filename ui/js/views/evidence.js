@@ -122,13 +122,13 @@ export async function render(page) {
       h('div', {class: 'row spread'},
         h('div', {},
           h('h1', {}, 'Your evidence'),
-          h('p', {class: 'subtitle'}, 'Groundwork only writes what you confirm here. Confirm a line when you could back it up in an interview.')),
+          h('p', {class: 'subtitle'}, 'Legwork only writes what you confirm here. Confirm a line when you could back it up in an interview.')),
         h('div', {class: 'row header-actions'},
           btn('Import a file', 'btn-secondary', () => {
             imp.open = true; draw();
             document.getElementById('import-card')?.scrollIntoView({behavior: 'smooth', block: 'center'});
           }, 'upload'),
-          h('a', {class: 'btn btn-ghost', href: '/api/evidence/export?format=groundwork', download: 'evidence.json'}, icon('download', 16), 'Export'))));
+          h('a', {class: 'btn btn-ghost', href: '/api/evidence/export?format=legwork', download: 'evidence.json'}, icon('download', 16), 'Export'))));
   }
 
   function progressCard() {
@@ -199,7 +199,7 @@ export async function render(page) {
 
     return h('div', {class: 'card', id: 'import-card'},
       h('h2', {class: 'card-title'}, hasRoles ? 'Add more evidence' : 'Start with what you already have'),
-      h('p', {class: 'card-sub'}, 'Groundwork reads it with the AI on this Mac and turns it into lines for you to check. Nothing is uploaded anywhere.'),
+      h('p', {class: 'card-sub'}, 'Legwork reads it with the AI on this Mac and turns it into lines for you to check. Nothing is uploaded anywhere.'),
       h('div', {class: 'stack'},
         imp.error ? h('div', {class: 'callout bad'}, icon('alert'), h('div', {}, imp.error)) : null,
         zone,
@@ -233,7 +233,7 @@ export async function render(page) {
     try { job = await api.get(`/jobs/${id}`); imp.misses = 0; }
     catch (e) {
       if (++imp.misses < 6) return;
-      job = {state: 'error', error: 'Lost touch with the import. Check that Groundwork is still running, then try again.'};
+      job = {state: 'error', error: 'Lost touch with the import. Check that Legwork is still running, then try again.'};
     }
     if (job.state === 'running') {
       if (job.progress && job.progress !== imp.progress) {
@@ -269,7 +269,7 @@ export async function render(page) {
           field('Email', bind(c, 'email', {type: 'email'}))),
         field('LinkedIn', bind(c, 'linkedin', {placeholder: 'linkedin.com/in/your-name'})),
         field('Headline', bind(evidence, 'headline', {placeholder: 'e.g. Contact centre leader who turns data into better service'})),
-        field('Summary', bind(evidence, 'summary', {multiline: true, rows: 4}), 'A few sentences about you. Groundwork tailors it for each job.'),
+        field('Summary', bind(evidence, 'summary', {multiline: true, rows: 4}), 'A few sentences about you. Legwork tailors it for each job.'),
         h('div', {}, btn('Save profile', 'btn-primary', b => save(b, 'Profile saved'))))));
   }
 
@@ -512,7 +512,7 @@ export async function render(page) {
         onclick: () => mutate(() => { evidence.never_claim = evidence.never_claim.filter(x => x !== nc); }, null, 'Removed')}, icon('x', 12))));
     return section('never', 'Never claim', null,
       h('div', {class: 'card'},
-        h('p', {class: 'card-sub'}, 'Groundwork will never put these on a document, even when a posting asks for them. A posting that requires one is flagged as a knockout.'),
+        h('p', {class: 'card-sub'}, 'Legwork will never put these on a document, even when a posting asks for them. A posting that requires one is flagged as a knockout.'),
         chips.length ? h('div', {class: 'chips'}, chips) : h('p', {class: 'muted'}, 'Nothing listed.'),
         addRow('e.g. French, Salesforce administration', v => {
           if (evidence.never_claim.some(x => x.toLowerCase() === v.toLowerCase())) { toast('Already on the list.', 'warn'); return; }

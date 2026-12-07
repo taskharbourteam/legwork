@@ -20,9 +20,9 @@ import uvicorn  # noqa: E402
 from conftest import POSTING_TEXT, FakeLLM  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-from groundwork import setupcheck  # noqa: E402
-from groundwork.api import create_app  # noqa: E402
-from groundwork.store import Store  # noqa: E402
+from legwork import setupcheck  # noqa: E402
+from legwork.api import create_app  # noqa: E402
+from legwork.store import Store  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "shots"
 PORT = 8791

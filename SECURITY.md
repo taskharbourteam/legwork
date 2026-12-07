@@ -1,13 +1,13 @@
 # Security
 
-## How Groundwork is meant to be safe
+## How Legwork is meant to be safe
 
 - **Local only.** The server binds to `127.0.0.1:8787` and checks the `Host` and `Origin` of every request, so other websites in your browser cannot talk to it.
 - **Extension access.** The Chrome extension reaches only `/api/ext/*`, and only from the extension's own origin.
-- **Gmail is read-only.** The mailbox is opened with IMAP `readonly`. Groundwork has no code path that sends, deletes or moves messages.
+- **Gmail is read-only.** The mailbox is opened with IMAP `readonly`. Legwork has no code path that sends, deletes or moves messages.
 - **Secrets.** The Gmail app password goes in the macOS Keychain, or in a file with permissions `0600` if there is no Keychain. It is not stored in the database or the evidence file.
 - **No secrets in this repository.** The repository holds no keys, tokens, databases or personal data. Test data uses made-up people.
-- **Installer.** `Install Groundwork.command` is a readable shell script. It never asks for an administrator password, and it only writes inside the app folder, `~/Groundwork`, and `Applications`.
+- **Installer.** `Install Legwork.command` is a readable shell script. It never asks for an administrator password, and it only writes inside the app folder, `~/Legwork`, and `Applications`.
 
 ## What it does not protect against
 

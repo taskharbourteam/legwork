@@ -1,4 +1,4 @@
-from groundwork.ground import is_grounded, drop_ungrounded
+from legwork.ground import is_grounded, drop_ungrounded
 
 EV = ["Presented churn findings to four directors and ran a huddle program that lowered move-attributed churn 6%.",
       "Grew a 24/7 technical support team from 15 to 22 agents and moved it onto care calls at nearly 3x the handle time of tech support calls."]

@@ -37,7 +37,7 @@ async function updateOllamaStatus() {
     statusText.textContent = ok ? 'Local AI ready' : 'Ollama isn\u2019t running';
     statusDot.className = ok ? 'dot ok' : 'dot bad';
   } catch {
-    statusText.textContent = 'Groundwork server stopped';
+    statusText.textContent = 'Legwork server stopped';
     statusDot.className = 'dot bad';
   }
 }
@@ -52,7 +52,7 @@ async function loadRoute(hash) {
   if (typeof cleanup === 'function') { try { cleanup(); } catch { /* ignore */ } }
   cleanup = null;
   setActive(key);
-  document.title = `${route.name} \u00b7 Groundwork`;
+  document.title = `${route.name} \u00b7 Legwork`;
   page.replaceChildren();
   window.scrollTo(0, 0);
   try {

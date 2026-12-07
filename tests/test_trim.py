@@ -1,5 +1,5 @@
 def test_trim():
-    from groundwork.trim import trim_unsupported as t
+    from legwork.trim import trim_unsupported as t
     assert t("I led the team, enabling hires to reach targets.", []) == "I led the team."
     assert t("At Northwind I cut cases 75% by writing the guide; showing my ability under pressure.", []) == "At Northwind I cut cases 75% by writing the guide."
     assert t("I cut cases 75%, and improved morale across all teams.", ["improved morale across all teams"]) == "I cut cases 75%."

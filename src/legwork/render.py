@@ -10,7 +10,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, Inches
 
-from groundwork.models import (
+from legwork.models import (
     EvidenceFile,
     TailorPlan,
     ResumeDoc,
@@ -18,7 +18,7 @@ from groundwork.models import (
     Application,
     Role,
 )
-from groundwork.models import format_range
+from legwork.models import format_range
 
 # Fonts
 FONT_DIR = Path(__file__).resolve().parents[2] / "assets" / "fonts"

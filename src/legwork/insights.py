@@ -8,8 +8,8 @@ from collections import defaultdict
 from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Set
 
-from groundwork.models import Application, EvidenceFile
-from groundwork.store import Store
+from legwork.models import Application, EvidenceFile
+from legwork.store import Store
 
 logger = logging.getLogger(__name__)
 

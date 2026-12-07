@@ -2,9 +2,9 @@ import json
 
 import httpx
 
-from groundwork.llm import LLM, LLMError, fill, load_prompt
-from groundwork.models import Application, Settings
-from groundwork.store import Store
+from legwork.llm import LLM, LLMError, fill, load_prompt
+from legwork.models import Application, Settings
+from legwork.store import Store
 
 
 def test_store_roundtrip(tmp_path, ev):

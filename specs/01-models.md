@@ -1,4 +1,4 @@
-# Spec: src/groundwork/models.py — the shared data contract
+# Spec: src/legwork/models.py — the shared data contract
 
 All Pydantic v2 models. Every other module imports from here. Use
 `from pydantic import BaseModel, Field` and `typing.Literal`. Every list/dict
@@ -28,7 +28,7 @@ field uses `Field(default_factory=list)` / `dict`. Keep field names EXACTLY as w
   (roles that END before this year are left off documents).
 - `Voice`: samples: list[str]; banned_words: list[str]; opening_line: str = "".
 - `ScreenerAnswer`: question: str; answer: str.
-- `EvidenceFile`: schema_version: str = "groundwork/1"; contact: Contact (default_factory);
+- `EvidenceFile`: schema_version: str = "legwork/1"; contact: Contact (default_factory);
   headline: str = ""; summary: str = ""; roles: list[Role]; credentials: list[Credential];
   awards: list[Award]; skills: list[Skill]; never_claim: list[str];
   preferences: Preferences (default_factory); voice: Voice (default_factory);

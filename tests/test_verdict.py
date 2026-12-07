@@ -1,5 +1,5 @@
-from groundwork.models import Requirement, RequirementMatch
-from groundwork.verdict import check_lane, find_knockouts, grade, years_for_roles
+from legwork.models import Requirement, RequirementMatch
+from legwork.verdict import check_lane, find_knockouts, grade, years_for_roles
 
 from conftest import TODAY
 

@@ -5,11 +5,11 @@ import time
 
 from fastapi.testclient import TestClient
 
-from groundwork import inbox, mail
-from groundwork.api import create_app
-from groundwork.models import Application, GmailConnection, Posting
-from groundwork.store import Store
-from groundwork.vault import Vault
+from legwork import inbox, mail
+from legwork.api import create_app
+from legwork.models import Application, GmailConnection, Posting
+from legwork.store import Store
+from legwork.vault import Vault
 
 from conftest import FakeLLM
 
@@ -185,7 +185,7 @@ def test_connect_check_accept_dismiss_disconnect(tmp_path):
     assert state["connected"] and state["address"] == "jordan.test@gmail.com" and state["inbox_count"] == 42
     # the password is in the vault, never in the database or settings
     assert vault.get("gmail:jordan.test@gmail.com") == PW
-    assert PW not in (tmp_path / "groundwork.db").read_bytes().decode("latin-1")
+    assert PW not in (tmp_path / "legwork.db").read_bytes().decode("latin-1")
     assert "app_password" not in state
 
     acme = _add_app(store)

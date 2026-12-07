@@ -1,4 +1,4 @@
-# Spec: the Groundwork UI — design system ("Morning light")
+# Spec: the Legwork UI — design system ("Morning light")
 
 A local single-page app in plain HTML, CSS and ES-module JavaScript. No frameworks, no CDNs, no
 build step, works offline. Served by FastAPI at "/" with static files under "/ui/".
@@ -42,7 +42,7 @@ h3: Inter 16px/1.4 weight 650. .subtitle: 16px, --ink-2, max-width 60ch, margin-
 ## Layout
 - `body` is a CSS grid: `grid-template-columns: 248px 1fr; min-height: 100vh`.
 - `.sidebar`: sticky full-height, background --surface, border-right 1px --line, padding 24px 16px,
-  flex column. Top: `.brand` (inline SVG sun-rise mark 28px + "Groundwork" in Fraunces 20px 600).
+  flex column. Top: `.brand` (inline SVG sun-rise mark 28px + "Legwork" in Fraunces 20px 600).
   Then `nav.nav` with `a.nav-item` (flex, gap 12px, height 40px, padding 0 12px, radius --r-sm,
   --ink-2, 15px 500; icon 20px). Hover: --surface-2. Active `.nav-item.active`: background
   --primary-soft, colour --primary-ink, weight 600, plus a 3px --primary bar on the left (::before).

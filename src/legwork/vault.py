@@ -1,8 +1,8 @@
-"""Where Groundwork keeps passwords such as a Gmail app password.
+"""Where Legwork keeps passwords such as a Gmail app password.
 
 The system keychain is used when there is one (macOS Keychain, Windows Credential Locker, the Linux Secret
 Service) through the `keyring` package. Without one, a file readable only by this user in the data folder.
-Passwords never go into groundwork.db, the settings JSON or the logs."""
+Passwords never go into legwork.db, the settings JSON or the logs."""
 from __future__ import annotations
 
 import json
@@ -12,7 +12,8 @@ from pathlib import Path
 
 logger = logging.getLogger(__name__)
 
-SERVICE = "Groundwork"
+SERVICE = "Legwork"
+OLDER_SERVICE = "Groundwork"  # keychain name used by earlier test versions
 
 
 def _system_keyring():
@@ -39,7 +40,7 @@ class Vault:
     @property
     def where(self) -> str:
         if self._keyring is None:
-            return "a private file in your Groundwork data folder"
+            return "a private file in your Legwork data folder"
         backend = type(self._keyring.get_keyring())
         name = f"{backend.__module__}.{backend.__name__}".lower()
         if "macos" in name or "keychain" in name:
@@ -51,7 +52,7 @@ class Vault:
     def get(self, key: str) -> str | None:
         if self._keyring is not None:
             try:
-                return self._keyring.get_password(SERVICE, key)
+                return self._keyring.get_password(SERVICE, key) or self._keyring.get_password(OLDER_SERVICE, key)
             except Exception as e:
                 logger.warning("Keychain read failed: %s", e)
                 return None

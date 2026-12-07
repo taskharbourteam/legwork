@@ -8,10 +8,10 @@ import threading
 from datetime import date, datetime
 from typing import Callable
 
-from groundwork import mail
-from groundwork.models import Application, GmailConnection, MailItem, StatusChange
-from groundwork.store import Store
-from groundwork.vault import Vault
+from legwork import mail
+from legwork.models import Application, GmailConnection, MailItem, StatusChange
+from legwork.store import Store
+from legwork.vault import Vault
 
 logger = logging.getLogger(__name__)
 
@@ -63,7 +63,7 @@ def check(store: Store, vault: Vault, client_factory: ClientFactory | None = Non
     """One Gmail check. Returns {"new": n, "needs_you": n}. Raises mail.MailError with a readable message."""
     client_factory = client_factory or mail.GmailClient
     if not _check_lock.acquire(blocking=False):
-        raise mail.MailError("Groundwork is already checking Gmail. Give it a minute.")
+        raise mail.MailError("Legwork is already checking Gmail. Give it a minute.")
     try:
         conn = load_connection(store)
         if not conn.address:
@@ -126,7 +126,7 @@ def apply_suggestion(store: Store, item: MailItem, status: str | None, app_id: s
 
 
 class Scheduler:
-    """Checks Gmail in the background every `every_minutes`, while Groundwork is open."""
+    """Checks Gmail in the background every `every_minutes`, while Legwork is open."""
 
     def __init__(self, store: Store, vault: Vault, client_factory: ClientFactory | None = None, tick: float = 300):
         self.store, self.vault, self.client_factory, self.tick = store, vault, client_factory, tick

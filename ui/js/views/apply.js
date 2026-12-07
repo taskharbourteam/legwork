@@ -129,7 +129,7 @@ export async function renderApp(page, params) {
     } else {
       parts.push(stepper(p === 'ready' ? 3 : 2), verdictCard(), requirementsCard());
       if (p === 'analyzed') parts.push(draftCard());
-      if (p === 'drafting') parts.push(loaderCard(app.stage || 'Writing your drafts', 'Groundwork is choosing your strongest evidence and writing in your words. This takes a few minutes.'));
+      if (p === 'drafting') parts.push(loaderCard(app.stage || 'Writing your drafts', 'Legwork is choosing your strongest evidence and writing in your words. This takes a few minutes.'));
       if (p === 'ready') {
         const hp = app.plan && app.plan.hiring_problem;
         if (hp) parts.push(h('div', {class: 'callout'}, icon('sun'), h('div', {}, h('strong', {}, 'What this manager likely needs: '), hp)));
@@ -177,7 +177,7 @@ export async function renderApp(page, params) {
       } catch (e) { toast(e.message, 'bad'); }
     }));
     return h('div', {class: 'callout bad'}, icon('alert'),
-      h('div', {}, h('strong', {}, app.verdict ? 'The drafts didn’t finish. ' : 'Groundwork couldn’t read this posting. '),
+      h('div', {}, h('strong', {}, app.verdict ? 'The drafts didn’t finish. ' : 'Legwork couldn’t read this posting. '),
         app.error || 'Something went wrong.', h('div', {}, retry)));
   }
 
@@ -226,7 +226,7 @@ export async function renderApp(page, params) {
   }
 
   function draftCard() {
-    const why = h('textarea', {rows: 3, value: app.why_note || '', placeholder: 'Two or three rough sentences. Groundwork keeps your reasons and your wording.'});
+    const why = h('textarea', {rows: 3, value: app.why_note || '', placeholder: 'Two or three rough sentences. Legwork keeps your reasons and your wording.'});
     const go = h('button', {class: 'btn btn-primary btn-lg', type: 'button'}, icon('sparkle', 18), 'Write my resume and cover letter');
     go.addEventListener('click', () => busy(go, async () => {
       try { show(await api.post(`/applications/${encodeURIComponent(id)}/draft`, {why_note: why.value.trim()})); }
@@ -391,6 +391,6 @@ export async function renderApp(page, params) {
     return h('div', {class: 'card'},
       h('h2', {class: 'card-title'}, 'Track it'),
       h('div', {class: 'row'}, h('span', {class: 'muted small'}, 'Status'), sel, statusPill(app.status), app.status === 'drafted' ? applied : null),
-      h('p', {class: 'hint', style: 'margin-top:12px'}, 'Groundwork never submits for you. Review, then press Submit on the employer’s site yourself.'));
+      h('p', {class: 'hint', style: 'margin-top:12px'}, 'Legwork never submits for you. Review, then press Submit on the employer’s site yourself.'));
   }
 }

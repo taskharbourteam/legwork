@@ -1,6 +1,6 @@
 """After applying: interview prep built only from confirmed evidence, and follow-up reminders.
 
-Groundwork never sends anything. Follow-ups come with wording the person copies and sends themselves."""
+Legwork never sends anything. Follow-ups come with wording the person copies and sends themselves."""
 
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-from groundwork import analysis
-from groundwork.llm import LLM
-from groundwork.models import Application, EvidenceFile, PrepItem
-from groundwork.store import Store
-from groundwork.verify import numbers_in
+from legwork import analysis
+from legwork.llm import LLM
+from legwork.models import Application, EvidenceFile, PrepItem
+from legwork.store import Store
+from legwork.verify import numbers_in
 
 logger = logging.getLogger(__name__)
 
@@ -91,11 +91,11 @@ TEMPLATES = {
     "thank-you": ("Hello,\n\nThank you for taking the time to talk with me about the {title} role. I enjoyed "
                   "learning more about the team and how you work, and I left even more interested in the "
                   "position.\n\nThank you again,\n{name}"),
-    "review": ("Groundwork drafted this application on its own. Postings fill quickly, so review and submit it, "
+    "review": ("Legwork drafted this application on its own. Postings fill quickly, so review and submit it, "
                "or mark it Not pursuing."),
 }
 LABELS = {"follow-up": "Follow up on your application", "feedback": "Ask for feedback",
-          "thank-you": "Send a thank-you note", "review": "Review the application Groundwork drafted"}
+          "thank-you": "Send a thank-you note", "review": "Review the application Legwork drafted"}
 
 
 def _day(iso: str) -> date | None:

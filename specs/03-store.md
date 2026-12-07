@@ -1,13 +1,13 @@
-# Spec: src/groundwork/store.py — local storage
+# Spec: src/legwork/store.py — local storage
 
 ```python
-DEFAULT_DATA = Path(os.environ.get("GROUNDWORK_DATA", Path.home() / "Groundwork" / "data"))
+DEFAULT_DATA = Path(os.environ.get("LEGWORK_DATA", Path.home() / "Legwork" / "data"))
 
 class Store:
     def __init__(self, data_dir: Path | None = None): ...
 ```
 - `data_dir` defaults to DEFAULT_DATA. Creates data_dir and data_dir/"applications".
-- SQLite database at data_dir/"groundwork.db". Open a new `sqlite3.connect(path)` per operation
+- SQLite database at data_dir/"legwork.db". Open a new `sqlite3.connect(path)` per operation
   (use a context manager and a `threading.Lock` held during every DB operation).
   Tables (create if missing):
   - `applications(id TEXT PRIMARY KEY, created TEXT, updated TEXT, json TEXT)`
@@ -30,5 +30,5 @@ class Store:
 - `get_settings() -> Settings` — values stored as JSON under key "settings"; defaults if missing.
 - `save_settings(s: Settings) -> None`
 
-Imports: `from groundwork.models import Application, EvidenceFile, Settings`.
+Imports: `from legwork.models import Application, EvidenceFile, Settings`.
 Timestamps: `datetime.now().isoformat(timespec="seconds")`.

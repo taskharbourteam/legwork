@@ -61,7 +61,7 @@ export async function render(page) {
     : h('div', {class: 'card sun hero'},
         h('div', {class: 'hero-text'},
           h('h2', {class: 'card-title'}, 'First, let’s gather your evidence'),
-          h('p', {}, 'Start by importing your resume or career notes. Groundwork turns them into lines you confirm, and only confirmed lines ever reach an application.')),
+          h('p', {}, 'Start by importing your resume or career notes. Legwork turns them into lines you confirm, and only confirmed lines ever reach an application.')),
         h('a', {class: 'btn btn-primary btn-lg', href: '#/evidence'}, icon('upload'), 'Import my evidence'));
 
   const tiles = h('div', {class: 'grid-4'},
@@ -88,10 +88,10 @@ export async function render(page) {
       recent.length ? h('a', {class: 'btn btn-ghost btn-sm', href: '#/tracker'}, 'See all') : null),
     recent.length
       ? h('div', {class: 'app-list'}, recent.map(appRow))
-      : emptyState('No applications yet', 'When you find a posting you like, paste it in and Groundwork checks your fit first.',
+      : emptyState('No applications yet', 'When you find a posting you like, paste it in and Legwork checks your fit first.',
           hasRoles ? 'Start a new application' : null, hasRoles ? '#/new' : null));
 
-  // Today's jobs refreshes itself while Groundwork is looking or fit-checking, without redrawing the page.
+  // Today's jobs refreshes itself while Legwork is looking or fit-checking, without redrawing the page.
   let jobsCard = hasRoles && found ? todayCard(found, () => redrawJobs(), s) : null;
   async function redrawJobs() {
     try {
@@ -121,7 +121,7 @@ function inboxCard(gmail, replies, apps, refresh) {
     if (!(apps || []).length) return null;
     return h('div', {class: 'card soft'}, h('div', {class: 'row spread'},
       h('div', {}, h('h2', {class: 'card-title'}, 'Catch replies from employers'),
-        h('p', {class: 'card-sub'}, 'Connect Gmail and Groundwork will spot receipts, interview requests and rejections, and suggest tracker updates.')),
+        h('p', {class: 'card-sub'}, 'Connect Gmail and Legwork will spot receipts, interview requests and rejections, and suggest tracker updates.')),
       h('a', {class: 'btn btn-secondary', href: '#/settings/gmail'}, icon('mail', 16), 'Connect Gmail')));
   }
   const check = h('button', {class: 'btn btn-ghost btn-sm', type: 'button'}, icon('refresh', 14), 'Check now');
@@ -137,7 +137,7 @@ function inboxCard(gmail, replies, apps, refresh) {
   let more = null, clear = null;
   if (unmatched.length > 1) {
     clear = h('button', {class: 'btn btn-ghost btn-sm', type: 'button'}, `Dismiss ${unmatched.length} unlinked`);
-    clear.title = 'Replies Groundwork couldn’t match to an application in your tracker';
+    clear.title = 'Replies Legwork couldn’t match to an application in your tracker';
     clear.addEventListener('click', () => busy(clear, async () => {
       try { const r = await api.post('/mail/dismiss-unmatched', {}); toast(`Dismissed ${r.dismissed}`); refresh(); }
       catch (e) { toast(e.message, 'bad'); }

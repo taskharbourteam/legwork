@@ -1,4 +1,4 @@
-# Spec: src/groundwork/verify.py — code checks on every model result (no model calls here)
+# Spec: src/legwork/verify.py — code checks on every model result (no model calls here)
 
 ```python
 BANNED_PHRASES: list[str] = [
@@ -50,4 +50,4 @@ Functions:
   numbers not in `numbers_in(ev.corpus())`, never_claim terms present, banned phrases present
   (including ev.voice.banned_words), word count over 250, and any ligature character.
 
-Imports: `from groundwork.models import EvidenceFile, TailorPlan`. Use `plan.model_copy(deep=True)`.
+Imports: `from legwork.models import EvidenceFile, TailorPlan`. Use `plan.model_copy(deep=True)`.

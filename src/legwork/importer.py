@@ -8,8 +8,8 @@ from typing import Callable, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from groundwork.llm import LLM, LLMError
-from groundwork.models import (
+from legwork.llm import LLM, LLMError
+from legwork.models import (
     Award,
     Bullet,
     Contact,
@@ -19,7 +19,7 @@ from groundwork.models import (
     Skill,
     slugify,
 )
-from groundwork.verify import numbers_in
+from legwork.verify import numbers_in
 
 logger = logging.getLogger(__name__)
 
@@ -145,7 +145,7 @@ def _year(ym: str) -> int | None:
 
 
 def from_json(data: str) -> Optional[EvidenceFile]:
-    """Read a Groundwork evidence file or a JSON Resume. Returns None for anything else."""
+    """Read a Legwork evidence file or a JSON Resume. Returns None for anything else."""
     try:
         obj = json.loads(data)
     except (json.JSONDecodeError, TypeError, ValueError):

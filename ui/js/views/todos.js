@@ -1,4 +1,4 @@
-// Home page cards: applications Groundwork drafted on its own, and follow-ups that are due.
+// Home page cards: applications Legwork drafted on its own, and follow-ups that are due.
 // draftedCard by devstral (v2-todos); followupsCard rewritten by the coordinator (event handlers, dates, review items).
 import { h, icon, toast, busy, gradePill } from '../dom.js';
 import { api } from '../api.js';
@@ -10,7 +10,7 @@ export function draftedCard(apps) {
   return h('div', { class: 'card' },
     h('h2', { class: 'card-title' }, 'Drafted for you'),
     h('p', { class: 'card-sub' },
-      'Groundwork wrote these while you were away, from your confirmed evidence only. Nothing has been sent: review each one and submit it yourself.'),
+      'Legwork wrote these while you were away, from your confirmed evidence only. Nothing has been sent: review each one and submit it yourself.'),
     ...drafted.map(app =>
       h('a', { class: 'app-row', href: `#/app/${encodeURIComponent(app.id)}` },
         h('div', { class: 'app-row-main' },
@@ -65,6 +65,6 @@ export function followupsCard(items, refresh) {
   });
   return h('div', {class: 'card'},
     h('h2', {class: 'card-title'}, 'To do'),
-    h('p', {class: 'card-sub'}, 'Small things that keep applications moving. Groundwork drafts the wording; you send it.'),
+    h('p', {class: 'card-sub'}, 'Small things that keep applications moving. Legwork drafts the wording; you send it.'),
     rows);
 }

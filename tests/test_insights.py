@@ -1,10 +1,10 @@
-"""Tests for groundwork.insights: outcome tracking, dismissal suggestions, and filter-checking."""
+"""Tests for legwork.insights: outcome tracking, dismissal suggestions, and filter-checking."""
 import pytest
 from datetime import datetime, timedelta
 
-from groundwork import insights, filtercheck
-from groundwork.models import (Application, FoundJob, Verdict)
-from groundwork.store import Store
+from legwork import insights, filtercheck
+from legwork.models import (Application, FoundJob, Verdict)
+from legwork.store import Store
 
 from conftest import make_evidence, make_posting, TODAY
 
