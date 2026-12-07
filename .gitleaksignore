@@ -1,0 +1,3 @@
+# The "key" in extension/manifest.json is the extension PUBLIC key (it pins the extension ID). It is meant to be public.
+36d468e60d382780185dd0ff4c1dd5c6a5f775b2:extension/manifest.json:generic-api-key:6
+extension/manifest.json:generic-api-key:6
